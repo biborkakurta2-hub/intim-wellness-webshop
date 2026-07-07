@@ -26,7 +26,7 @@ export function AdminQuizRules() {
   const total = Object.values(weights).reduce((sum, weight) => sum + weight, 0);
 
   return (
-    <div className="rounded-3xl bg-white/80 p-6 shadow-soft ring-1 ring-plum-100/60">
+    <div className="rounded-2xl border border-noir-900/8 bg-champagne-50 p-6">
       <p className="text-sm text-noir-500">
         A pontszám 0–100 skálán készül; a súlyok összege ideálisan 100.
         Jelenlegi összeg:{" "}
@@ -64,7 +64,7 @@ export function AdminQuizRules() {
           window.setTimeout(() => setSaved(false), 1500);
         }}
       >
-        {saved ? "✓ Mentve (demó)" : "Súlyok mentése"}
+        {saved ? "Mentve (demó)" : "Súlyok mentése"}
       </Button>
     </div>
   );

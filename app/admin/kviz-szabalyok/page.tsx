@@ -15,7 +15,7 @@ export default function AdminQuizRulesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="mb-1 font-display text-xl font-semibold text-plum-950">
+        <h1 className="mb-1 font-display text-xl text-noir-900">
           Kvíz ajánlási szabályok
         </h1>
         <p className="mb-5 text-sm text-noir-500">
@@ -25,8 +25,8 @@ export default function AdminQuizRulesPage() {
         <AdminQuizRules />
       </div>
 
-      <section className="rounded-3xl bg-white/80 p-6 shadow-soft ring-1 ring-plum-100/60">
-        <h2 className="font-display text-lg font-semibold text-plum-950">
+      <section className="rounded-2xl border border-noir-900/8 bg-champagne-50 p-6">
+        <h2 className="font-display text-lg text-noir-900">
           Legutóbbi kitöltések (ezen az eszközön)
         </h2>
         {results.length === 0 ? (

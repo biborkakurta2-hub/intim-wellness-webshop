@@ -22,8 +22,8 @@ export function NewsletterForm({ source = "footer" }: { source?: string }) {
 
   if (done) {
     return (
-      <p className="rounded-2xl bg-white/10 px-4 py-3 text-sm text-champagne-100">
-        ✨ Köszönjük! Hamarosan megérkezik az első kedvezményed.
+      <p className="rounded-xl bg-champagne-50/10 px-4 py-3 text-sm text-champagne-100">
+        Köszönjük a feliratkozást. Hamarosan megérkezik az első kedvezményed.
       </p>
     );
   }

@@ -36,8 +36,8 @@ export function CookieBanner() {
           role="region"
           aria-label="Süti beállítások"
         >
-          <div className="glass rounded-3xl p-5 shadow-glow">
-            <p className="text-sm font-semibold text-plum-900">🍪 Sütiket használunk</p>
+          <div className="rounded-2xl border border-noir-900/8 bg-champagne-50 p-5 shadow-glow">
+            <p className="text-sm font-semibold text-noir-900">Sütiket használunk</p>
             <p className="mt-1 text-xs leading-relaxed text-noir-600">
               A működéshez szükséges sütik mellett – hozzájárulásod esetén – anonim
               statisztikai sütiket is használunk, hogy jobbá tegyük az oldalt.

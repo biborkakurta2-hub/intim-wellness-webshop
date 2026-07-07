@@ -7,6 +7,7 @@ import { getVisibleProducts } from "@/lib/data/products";
 import { FilterSidebar, defaultFilters, type Filters } from "./FilterSidebar";
 import { ProductGrid } from "./ProductGrid";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/Icon";
 
 export type SortKey =
   | "bestseller"
@@ -118,7 +119,7 @@ export function ProductBrowser({
     <div className="lg:grid lg:grid-cols-[280px_1fr] lg:gap-8">
       {/* Desktop sidebar */}
       <aside className="hidden lg:block">
-        <div className="glass sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-3xl p-5 shadow-soft scrollbar-thin">
+        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-noir-900/8 bg-champagne-50 p-5 scrollbar-thin">
           <FilterSidebar filters={filters} onChange={setFilters} />
         </div>
       </aside>
@@ -126,7 +127,7 @@ export function ProductBrowser({
       <div>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-noir-500">
-            <span className="font-semibold text-plum-900">{products.length}</span> termék
+            <span className="font-medium text-noir-900">{products.length}</span> termék
           </p>
           <div className="flex items-center gap-2">
             <Button
@@ -144,7 +145,7 @@ export function ProductBrowser({
               id="sort-select"
               value={sort}
               onChange={(event) => setSort(event.target.value as SortKey)}
-              className="rounded-full border border-plum-200 bg-white/80 px-4 py-2 text-sm text-noir-800 focus:border-plum-400 focus:outline-none"
+              className="rounded-full border border-noir-200 bg-champagne-50 px-4 py-2 text-sm text-noir-800 focus:border-noir-400 focus:outline-none"
             >
               {sortOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -185,9 +186,9 @@ export function ProductBrowser({
                   type="button"
                   onClick={() => setMobileFiltersOpen(false)}
                   aria-label="Szűrők bezárása"
-                  className="rounded-full p-2 text-noir-600 hover:bg-plum-100"
+                  className="rounded-full p-2 text-noir-600 hover:bg-champagne-200/70"
                 >
-                  ✕
+                  <Icon name="close" size={20} />
                 </button>
               </div>
               <FilterSidebar filters={filters} onChange={setFilters} />

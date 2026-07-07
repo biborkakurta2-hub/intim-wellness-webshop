@@ -21,8 +21,8 @@ export function AdminProductForm({ onClose }: { onClose: () => void }) {
 
   if (saved) {
     return (
-      <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-        ✓ Demó: a termék mentésre kerülne az adatbázisba.
+      <p className="rounded-xl border border-noir-900/8 bg-champagne-100 px-4 py-3 text-sm font-medium text-noir-800">
+        Mentve – a termék az adatbázisba kerülne (demó).
       </p>
     );
   }

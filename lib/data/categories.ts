@@ -4,17 +4,17 @@ export const categories: Category[] = [
   {
     slug: "vibratorok",
     name: "Vibrátorok",
-    tagline: "Halk, elegáns, testbarát",
+    tagline: "Halk, letisztult, testbarát",
     intro:
-      "Válogatott vibrátorok kezdőknek és tapasztaltaknak – halk motorral, testbarát szilikonból, diszkrét dizájnnal. Nálunk nem kell kompromisszumot kötnöd minőség és stílus között.",
+      "Válogatott vibrátorok kezdőknek és tapasztaltaknak – halk motorral, testbarát szilikonból, visszafogott dizájnnal. Minőség és stílus kompromisszumok nélkül.",
     education: {
       title: "Hogyan válassz vibrátort?",
       body: "Kezdőként érdemes kisebb, halk, egyszerűen kezelhető terméket választani, orvosi szilikonból. A vízálló, újratölthető modellek könnyebben tisztíthatók és hosszabb távon gazdaságosabbak.",
     },
     audienceHint: "women",
     isSensitive: false,
-    gradient: "from-plum-700 via-rose-400 to-champagne-200",
-    icon: "✨",
+    gradient: "from-plum-900 via-noir-900 to-noir-800",
+    icon: "wand",
   },
   {
     slug: "mupeniszek",
@@ -27,28 +27,28 @@ export const categories: Category[] = [
       body: "A pórusmentes, testbarát anyag (orvosi szilikon, üveg) higiénikusabb és tartósabb. Kezdőknek a kisebb, rugalmasabb modellek kényelmesebbek – a méretet mindig a saját komfortod határozza meg.",
     },
     isSensitive: false,
-    gradient: "from-burgundy-800 via-plum-600 to-rose-300",
-    icon: "◆",
+    gradient: "from-burgundy-900 via-noir-900 to-plum-900",
+    icon: "orbit",
   },
   {
     slug: "ferfi-jatekszerek",
     name: "Férfiaknak",
     tagline: "Diszkrét, modern férfi wellness",
     intro:
-      "Maszturbátorok, gyűrűk és prémium kiegészítők férfiaknak – diszkrét külsővel, egyszerű tisztítással, ítélkezésmentes vásárlási élménnyel.",
+      "Maszturbátorok, gyűrűk és prémium kiegészítők férfiaknak – visszafogott külsővel, egyszerű tisztítással, ítélkezésmentes vásárlási élménnyel.",
     education: {
       title: "Férfi játékszerek kezdőknek",
       body: "Az első választásnál a könnyen tisztítható, testbarát anyag és a diszkrét megjelenés a legfontosabb. Vízbázisú síkosítóval szinte minden termék biztonságosan használható.",
     },
     audienceHint: "men",
     isSensitive: false,
-    gradient: "from-noir-900 via-plum-800 to-champagne-300",
-    icon: "▲",
+    gradient: "from-noir-950 via-noir-900 to-plum-900",
+    icon: "male",
   },
   {
     slug: "paros-jatekok",
     name: "Pároknak",
-    tagline: "Közös élmények, új szikra",
+    tagline: "Közös élmények, új szemlélet",
     intro:
       "Páros vibrátorok, távirányítós játékok és közös élményt adó szettek – mert az intimitás közös nyelv, amit érdemes együtt felfedezni.",
     education: {
@@ -57,8 +57,8 @@ export const categories: Category[] = [
     },
     audienceHint: "couples",
     isSensitive: false,
-    gradient: "from-rose-500 via-plum-500 to-champagne-200",
-    icon: "❤",
+    gradient: "from-plum-900 via-burgundy-900 to-noir-900",
+    icon: "couples",
   },
   {
     slug: "sikositok",
@@ -71,27 +71,27 @@ export const categories: Category[] = [
       body: "A vízbázisú síkosító minden játékszerrel és óvszerrel biztonságosan használható, könnyen lemosható. A szilikon alapú tartósabb, de szilikon játékokkal nem ajánlott. Ha bizonytalan vagy: válassz vízbázisút.",
     },
     isSensitive: false,
-    gradient: "from-champagne-200 via-rose-200 to-plum-300",
-    icon: "💧",
+    gradient: "from-noir-800 via-noir-900 to-champagne-900",
+    icon: "droplet",
   },
   {
     slug: "ovszerek",
     name: "Óvszerek és védelem",
-    tagline: "Biztonság, stílusosan",
+    tagline: "Biztonság, visszafogottan",
     intro:
-      "Minőségi óvszerek és védekezési kiegészítők – mert a biztonság az igazi magabiztosság alapja.",
+      "Minőségi óvszerek és védekezési kiegészítők – mert a biztonság a magabiztosság alapja.",
     education: {
       title: "A megfelelő méret számít",
       body: "A jól illeszkedő óvszer kényelmesebb és biztonságosabb. Olaj alapú termékekkel (masszázsolaj) latex óvszer nem használható – ilyenkor válassz vízbázisú síkosítót.",
     },
     isSensitive: false,
-    gradient: "from-noir-800 via-plum-700 to-rose-300",
-    icon: "🛡",
+    gradient: "from-noir-900 via-plum-900 to-noir-800",
+    icon: "shield",
   },
   {
     slug: "fehernemuk",
     name: "Fehérneműk",
-    tagline: "Elegáns, merész, magabiztos",
+    tagline: "Letisztult, magabiztos",
     intro:
       "Válogatott fehérnemű kollekció csipkétől a szaténig – minden testalkatra, minden hangulatra. Editorial minőség, diszkrét szállítás.",
     education: {
@@ -100,13 +100,13 @@ export const categories: Category[] = [
     },
     audienceHint: "women",
     isSensitive: false,
-    gradient: "from-rose-300 via-champagne-200 to-plum-400",
-    icon: "🎀",
+    gradient: "from-plum-900 via-noir-900 to-burgundy-900",
+    icon: "lingerie",
   },
   {
     slug: "harisnyak",
     name: "Harisnyák",
-    tagline: "Klasszikus nőiesség",
+    tagline: "Klasszikus elegancia",
     intro:
       "Combfixek, harisnyatartós szettek és necc variációk – a klasszikus elegancia modern kivitelben.",
     education: {
@@ -115,23 +115,23 @@ export const categories: Category[] = [
     },
     audienceHint: "women",
     isSensitive: false,
-    gradient: "from-noir-900 via-burgundy-700 to-rose-300",
-    icon: "✦",
+    gradient: "from-noir-950 via-burgundy-900 to-noir-800",
+    icon: "stocking",
   },
   {
     slug: "szerepjatek",
     name: "Szerepjáték",
     tagline: "Játékos átváltozás",
     intro:
-      "Ízléses szerepjáték szettek és jelmezek – a fantázia biztonságos, közös felfedezéséhez.",
+      "Ízléses szerepjáték szettek és kiegészítők – a fantázia biztonságos, közös felfedezéséhez.",
     education: {
       title: "Szerepjáték alapok",
-      body: "A jó szerepjáték alapja a közös megegyezés és a humor. Beszéljétek meg előre a kereteket, és induljatok könnyed, játékos szettekkel.",
+      body: "A jó szerepjáték alapja a közös megegyezés és a könnyedség. Beszéljétek meg előre a kereteket, és induljatok visszafogott, játékos szettekkel.",
     },
     audienceHint: "couples",
     isSensitive: false,
-    gradient: "from-plum-800 via-rose-400 to-champagne-200",
-    icon: "🎭",
+    gradient: "from-plum-900 via-noir-900 to-noir-800",
+    icon: "mask",
   },
   {
     slug: "bdsm",
@@ -144,8 +144,8 @@ export const categories: Category[] = [
       body: "Minden a beleegyezésen alapul: beszéljetek a határokról, használjatok biztonsági szót, és kezdjetek puha, könnyen oldható kiegészítőkkel. A bizalom fontosabb, mint bármely eszköz.",
     },
     isSensitive: false,
-    gradient: "from-noir-950 via-burgundy-800 to-gold-300",
-    icon: "🖤",
+    gradient: "from-noir-950 via-noir-900 to-plum-900",
+    icon: "knot",
   },
   {
     slug: "analis-jatekok",
@@ -158,8 +158,8 @@ export const categories: Category[] = [
       body: "Csak biztonsági talpas terméket használj, mindig bő síkosítással, fokozatosan haladva. A türelem és a vízbázisú síkosító a két legfontosabb kiegészítő.",
     },
     isSensitive: false,
-    gradient: "from-plum-900 via-burgundy-600 to-rose-300",
-    icon: "●",
+    gradient: "from-plum-900 via-burgundy-900 to-noir-900",
+    icon: "ring",
   },
   {
     slug: "masszazsolajok",
@@ -173,13 +173,13 @@ export const categories: Category[] = [
     },
     audienceHint: "couples",
     isSensitive: false,
-    gradient: "from-champagne-300 via-gold-200 to-rose-200",
-    icon: "🕯",
+    gradient: "from-champagne-900 via-noir-800 to-noir-900",
+    icon: "oil",
   },
   {
     slug: "tisztitok",
     name: "Tisztítók és ápolás",
-    tagline: "A higiénia luxus",
+    tagline: "A higiénia is minőség",
     intro:
       "Játékszertisztítók, tárolótasakok és ápolási kiegészítők – mert a prémium élmény a gondoskodással kezdődik.",
     education: {
@@ -187,13 +187,13 @@ export const categories: Category[] = [
       body: "Használat előtt és után tisztítsd meg a terméket játéktisztítóval vagy enyhén szappanos vízzel, majd hagyd megszáradni és tárold pormentes tasakban. A megfelelő ápolás évekkel hosszabbítja meg az élettartamot.",
     },
     isSensitive: false,
-    gradient: "from-champagne-100 via-rose-100 to-plum-200",
-    icon: "🧴",
+    gradient: "from-noir-800 via-champagne-900 to-noir-900",
+    icon: "spray",
   },
   {
     slug: "ajandekcsomagok",
     name: "Ajándékcsomagok",
-    tagline: "Kész válogatások, gondosan összeállítva",
+    tagline: "Gondosan összeállított válogatások",
     intro:
       "Kezdőszettek, páros csomagok és prémium ajándékdobozok – gondosan összeválogatva, elegáns, semleges csomagolásban.",
     education: {
@@ -201,13 +201,13 @@ export const categories: Category[] = [
       body: "A jó intim ajándék kezdőbarát, ízléses és diszkrét. A szetteket úgy állítottuk össze, hogy minden szükséges kiegészítő (síkosító, tisztító) benne legyen.",
     },
     isSensitive: false,
-    gradient: "from-gold-300 via-champagne-200 to-rose-300",
-    icon: "🎁",
+    gradient: "from-gold-800 via-noir-900 to-plum-900",
+    icon: "gift",
   },
   {
     slug: "intim-wellness",
     name: "Intim wellness",
-    tagline: "Prémium önismeret és törődés",
+    tagline: "Önismeret és törődés",
     intro:
       "Prémium intim wellness termékek: ápolás, kényeztetés és minőségi idő önmagaddal vagy pároddal.",
     education: {
@@ -215,8 +215,8 @@ export const categories: Category[] = [
       body: "Az intimitás a jóllét része, nem tabu. A tudatos, minőségi termékválasztás önmagadról való gondoskodás – ugyanúgy, mint a bőrápolás vagy a jóga.",
     },
     isSensitive: false,
-    gradient: "from-plum-500 via-rose-300 to-gold-200",
-    icon: "🌸",
+    gradient: "from-plum-900 via-noir-900 to-gold-900",
+    icon: "spark",
   },
   {
     slug: "party-aroma",
@@ -229,8 +229,8 @@ export const categories: Category[] = [
       body: "Aroma- és party termékek forgalmazása szigorú jogszabályi feltételekhez kötött. A kategória engedélyezése előtt konzultálj jogi szakértővel.",
     },
     isSensitive: true,
-    gradient: "from-noir-800 via-noir-600 to-noir-400",
-    icon: "⚠",
+    gradient: "from-noir-800 via-noir-900 to-noir-950",
+    icon: "warning",
   },
 ];
 

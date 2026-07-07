@@ -17,7 +17,7 @@ export default function AdminBannersPage() {
 
   return (
     <div>
-      <h1 className="mb-1 font-display text-xl font-semibold text-plum-950">
+      <h1 className="mb-1 font-display text-xl text-noir-900">
         Főoldali bannerek
       </h1>
       <p className="mb-5 text-sm text-noir-500">
@@ -27,7 +27,7 @@ export default function AdminBannersPage() {
         {banners.map((banner) => (
           <li
             key={banner.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/80 px-5 py-3.5 text-sm shadow-soft ring-1 ring-plum-100/60"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-noir-900/8 bg-champagne-50 px-5 py-3.5 text-sm"
           >
             <span className="font-medium text-noir-900">{banner.title}</span>
             <div className="flex items-center gap-3">

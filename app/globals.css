@@ -2,99 +2,102 @@
 
 /*
  * Velvet – premium intim wellness theme.
- * Palette: deep plum, noir, warm nude, champagne beige, dusty rose,
- * burgundy, soft pink, cream, rose-gold accents.
+ *
+ * Warm, editorial neutral palette (ivory · cream · sand · taupe · greige ·
+ * espresso) with restrained accents (muted plum, rosewood, wine burgundy and
+ * brushed bronze). The scale names are kept from the original build, but the
+ * values are tuned to a mature, discreet retail aesthetic – no pink, no neon,
+ * no candy gradients.
  */
 @theme {
-  /* Plum */
-  --color-plum-50: #faf5fa;
-  --color-plum-100: #f4e8f3;
-  --color-plum-200: #e8cfe6;
-  --color-plum-300: #d3a6cf;
-  --color-plum-400: #b877b1;
-  --color-plum-500: #9a5391;
-  --color-plum-600: #7e3d75;
-  --color-plum-700: #67315f;
-  --color-plum-800: #562a4f;
-  --color-plum-900: #492645;
-  --color-plum-950: #2b1128;
+  /* Neutrals — ivory → espresso. The core surface + text family. */
+  --color-champagne-50: #faf7f2;
+  --color-champagne-100: #f4efe6;
+  --color-champagne-200: #e9e0d2;
+  --color-champagne-300: #d8cab5;
+  --color-champagne-400: #c2b096;
+  --color-champagne-500: #ab9678;
+  --color-champagne-600: #927c60;
+  --color-champagne-700: #75634b;
+  --color-champagne-800: #5a4c3a;
+  --color-champagne-900: #443a2f;
+  --color-champagne-950: #29221b;
 
-  /* Dusty rose / soft pink */
-  --color-rose-50: #fdf6f6;
-  --color-rose-100: #fbeaea;
-  --color-rose-200: #f6d5d6;
-  --color-rose-300: #efb4b7;
-  --color-rose-400: #e18a90;
-  --color-rose-500: #cf6470;
-  --color-rose-600: #b94858;
-  --color-rose-700: #9b3747;
-  --color-rose-800: #823041;
-  --color-rose-900: #702c3c;
-  --color-rose-950: #3e141d;
+  /* Warm charcoal / espresso — text and dark sections. */
+  --color-noir-50: #f6f4f1;
+  --color-noir-100: #e8e4dd;
+  --color-noir-200: #d2ccc1;
+  --color-noir-300: #b1a897;
+  --color-noir-400: #8a7f6e;
+  --color-noir-500: #6d6354;
+  --color-noir-600: #554c40;
+  --color-noir-700: #433b31;
+  --color-noir-800: #322c24;
+  --color-noir-900: #231e18;
+  --color-noir-950: #17130f;
 
-  /* Champagne / warm nude / cream */
-  --color-champagne-50: #fdfaf5;
-  --color-champagne-100: #faf2e6;
-  --color-champagne-200: #f3e2c8;
-  --color-champagne-300: #eacda2;
-  --color-champagne-400: #ddb076;
-  --color-champagne-500: #d29a57;
-  --color-champagne-600: #c48344;
-  --color-champagne-700: #a3683a;
-  --color-champagne-800: #835435;
-  --color-champagne-900: #6a462e;
-  --color-champagne-950: #392316;
+  /* Muted plum — primary accent. */
+  --color-plum-50: #f7f3f5;
+  --color-plum-100: #ece1e8;
+  --color-plum-200: #d9c4d2;
+  --color-plum-300: #bd9db2;
+  --color-plum-400: #9c7590;
+  --color-plum-500: #7f5772;
+  --color-plum-600: #67455d;
+  --color-plum-700: #543a4c;
+  --color-plum-800: #47323f;
+  --color-plum-900: #3b2a35;
+  --color-plum-950: #26191f;
 
-  /* Burgundy */
-  --color-burgundy-50: #fcf4f4;
-  --color-burgundy-100: #fae9ea;
-  --color-burgundy-200: #f4d7d9;
-  --color-burgundy-300: #ebb5b9;
-  --color-burgundy-400: #de8a92;
-  --color-burgundy-500: #cd606d;
-  --color-burgundy-600: #b64256;
-  --color-burgundy-700: #983246;
-  --color-burgundy-800: #802d40;
-  --color-burgundy-900: #6e293b;
-  --color-burgundy-950: #45121e;
+  /* Rosewood — desaturated warm accent (replaces the old pink). */
+  --color-rose-50: #f8f4f2;
+  --color-rose-100: #efe4e1;
+  --color-rose-200: #e0cbc7;
+  --color-rose-300: #cbaaa5;
+  --color-rose-400: #b2867f;
+  --color-rose-500: #9c6b64;
+  --color-rose-600: #855650;
+  --color-rose-700: #6d4743;
+  --color-rose-800: #5a3b38;
+  --color-rose-900: #4c3331;
+  --color-rose-950: #2a1c1b;
 
-  /* Noir – warm blacks */
-  --color-noir-50: #f7f5f6;
-  --color-noir-100: #efeaed;
-  --color-noir-200: #ddd3d9;
-  --color-noir-300: #c2b1bb;
-  --color-noir-400: #a28998;
-  --color-noir-500: #886d7d;
-  --color-noir-600: #705866;
-  --color-noir-700: #5c4854;
-  --color-noir-800: #4e3e48;
-  --color-noir-900: #372b33;
-  --color-noir-950: #211820;
+  /* Wine burgundy — deep accent. */
+  --color-burgundy-50: #f8f2f2;
+  --color-burgundy-100: #efe0e1;
+  --color-burgundy-200: #dcc2c4;
+  --color-burgundy-300: #c199a0;
+  --color-burgundy-400: #a06a74;
+  --color-burgundy-500: #874e59;
+  --color-burgundy-600: #723d48;
+  --color-burgundy-700: #5f333d;
+  --color-burgundy-800: #502c35;
+  --color-burgundy-900: #45272f;
+  --color-burgundy-950: #281319;
 
-  /* Gold / rose-gold accents */
-  --color-gold-50: #fbf8f1;
-  --color-gold-100: #f6efde;
-  --color-gold-200: #ecdcbc;
-  --color-gold-300: #dfc391;
-  --color-gold-400: #d2a768;
-  --color-gold-500: #c8934f;
-  --color-gold-600: #ba7f43;
-  --color-gold-700: #9b663a;
-  --color-gold-800: #7d5335;
-  --color-gold-900: #66452e;
-  --color-gold-950: #372216;
+  /* Brushed bronze / champagne metallic — fine detail accent. */
+  --color-gold-50: #faf6ee;
+  --color-gold-100: #f2ead8;
+  --color-gold-200: #e5d5b2;
+  --color-gold-300: #d3bd8b;
+  --color-gold-400: #c0a366;
+  --color-gold-500: #a98a4c;
+  --color-gold-600: #90723f;
+  --color-gold-700: #745c35;
+  --color-gold-800: #5e4b2f;
+  --color-gold-900: #4e3f29;
+  --color-gold-950: #2c2316;
 
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
 
-  --radius-4xl: 2rem;
+  --radius-4xl: 1.75rem;
 
-  --shadow-soft: 0 4px 24px -6px rgb(43 17 40 / 0.12);
-  --shadow-glow: 0 8px 40px -8px rgb(154 83 145 / 0.35);
+  /* Calm, warm elevation — no coloured glow. */
+  --shadow-soft: 0 1px 2px rgb(41 34 27 / 0.04), 0 10px 30px -18px rgb(41 34 27 / 0.18);
+  --shadow-glow: 0 24px 50px -28px rgb(41 34 27 / 0.32);
 
-  --animate-gradient-slow: gradient-shift 14s ease infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-gradient-slow: gradient-shift 22s ease infinite;
 
   @keyframes gradient-shift {
     0%,
@@ -105,28 +108,11 @@
       background-position: 100% 50%;
     }
   }
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-12px);
-    }
-  }
-  @keyframes shimmer {
-    from {
-      background-position: -200% 0;
-    }
-    to {
-      background-position: 200% 0;
-    }
-  }
 }
 
 :root {
-  --background: #fdfaf5;
-  --foreground: #2b1128;
+  --background: #faf7f2;
+  --foreground: #231e18;
 }
 
 body {
@@ -134,44 +120,63 @@ body {
   color: var(--foreground);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Editorial display type: tighter tracking, refined rendering. */
+.font-display {
+  letter-spacing: -0.015em;
+}
+
+/* Small caps eyebrow label used across sections. */
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
 }
 
 ::selection {
-  background: #e8cfe6;
-  color: #2b1128;
+  background: #d8cab5;
+  color: #231e18;
 }
 
-/* Glassmorphism helper used across cards and the sticky header. */
-.glass {
-  background: rgb(255 255 255 / 0.65);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border: 1px solid rgb(255 255 255 / 0.55);
+/*
+ * Subtle frosted panel. Kept intentionally restrained – near-solid warm
+ * surface with a hairline border, not heavy glassmorphism.
+ */
+.panel {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgb(41 34 27 / 0.07);
 }
 
-.glass-dark {
-  background: rgb(43 17 40 / 0.55);
-  backdrop-filter: blur(16px) saturate(1.2);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  border: 1px solid rgb(255 255 255 / 0.12);
+.panel-dark {
+  background: rgb(23 19 15 / 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 0.08);
 }
 
-/* Animated hero gradient */
+/* Hairline divider colour helper. */
+.rule {
+  border-color: rgb(41 34 27 / 0.1);
+}
+
+/*
+ * Restrained hero backdrop: a deep, warm espresso→plum wash with a faint
+ * bronze lift. No candy colours, no fast animation.
+ */
 .hero-gradient {
-  background: linear-gradient(
-    120deg,
-    #2b1128 0%,
-    #562a4f 28%,
-    #9a5391 52%,
-    #cf6470 74%,
-    #eacda2 100%
-  );
-  background-size: 220% 220%;
-  animation: gradient-shift 14s ease infinite;
+  background:
+    radial-gradient(120% 120% at 15% 0%, rgb(84 58 76 / 0.55), transparent 55%),
+    radial-gradient(120% 120% at 100% 100%, rgb(144 114 63 / 0.28), transparent 50%),
+    linear-gradient(160deg, #1f1913 0%, #2a2029 55%, #241a20 100%);
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, #d3a6cf, #efb4b7, #dfc391);
+  background: linear-gradient(100deg, #d3bd8b, #c0a366 55%, #cbaaa5);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -180,5 +185,19 @@ body {
 /* Thin elegant scrollbar for drawers */
 .scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: #d3a6cf transparent;
+  scrollbar-color: #c2b096 transparent;
+}
+
+/* Fine grain texture utility for dark editorial blocks. */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
 }

@@ -3,16 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { Icon, type IconName } from "@/components/ui/Icon";
 
-const navigation = [
-  { href: "/admin", label: "Áttekintés", icon: "📊" },
-  { href: "/admin/termekek", label: "Termékek", icon: "📦" },
-  { href: "/admin/kategoriak", label: "Kategóriák", icon: "🗂" },
-  { href: "/admin/kedvezmenyek", label: "Kedvezmények", icon: "🏷" },
-  { href: "/admin/kviz-szabalyok", label: "Kvíz szabályok", icon: "🧩" },
-  { href: "/admin/rendelesek", label: "Rendelések", icon: "🧾" },
-  { href: "/admin/hirlevel", label: "Hírlevél leadek", icon: "✉️" },
-  { href: "/admin/bannerek", label: "Bannerek", icon: "🖼" },
+const navigation: { href: string; label: string; icon: IconName }[] = [
+  { href: "/admin", label: "Áttekintés", icon: "spark" },
+  { href: "/admin/termekek", label: "Termékek", icon: "package" },
+  { href: "/admin/kategoriak", label: "Kategóriák", icon: "filter" },
+  { href: "/admin/kedvezmenyek", label: "Kedvezmények", icon: "gem" },
+  { href: "/admin/kviz-szabalyok", label: "Termékkereső", icon: "search" },
+  { href: "/admin/rendelesek", label: "Rendelések", icon: "bag" },
+  { href: "/admin/hirlevel", label: "Hírlevél leadek", icon: "mail" },
+  { href: "/admin/bannerek", label: "Bannerek", icon: "gift" },
 ];
 
 export function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
@@ -20,17 +21,19 @@ export function AdminDashboardLayout({ children }: { children: React.ReactNode }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <div className="mb-6 flex items-center justify-between rounded-3xl bg-noir-950 px-6 py-4">
+      <div className="mb-6 flex items-center justify-between rounded-2xl bg-noir-950 px-6 py-4">
         <div>
-          <p className="font-display text-lg font-semibold text-champagne-50">
-            Velvet Admin
-          </p>
+          <p className="font-display text-lg text-champagne-50">Velvet Admin</p>
           <p className="text-xs text-champagne-200/60">
             Demó felület – éles környezetben bejelentkezéshez kötött
           </p>
         </div>
-        <Link href="/" className="text-sm text-champagne-200/80 hover:text-champagne-50">
-          ← Vissza a boltba
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-sm text-champagne-200/80 hover:text-champagne-50"
+        >
+          <Icon name="arrow-left" size={15} />
+          Vissza a boltba
         </Link>
       </div>
 
@@ -45,13 +48,13 @@ export function AdminDashboardLayout({ children }: { children: React.ReactNode }
                   <Link
                     href={item.href}
                     className={cn(
-                      "flex items-center gap-2.5 whitespace-nowrap rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors",
+                      "flex items-center gap-2.5 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-medium transition-colors",
                       active
-                        ? "bg-plum-800 text-champagne-50"
-                        : "bg-white/70 text-noir-700 hover:bg-plum-100",
+                        ? "bg-noir-900 text-champagne-50"
+                        : "border border-noir-900/8 bg-champagne-50 text-noir-700 hover:bg-champagne-100",
                     )}
                   >
-                    <span aria-hidden>{item.icon}</span>
+                    <Icon name={item.icon} size={17} />
                     {item.label}
                   </Link>
                 </li>

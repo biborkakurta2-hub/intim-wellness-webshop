@@ -1,12 +1,13 @@
 import { cn } from "@/lib/utils";
+import { Icon, type IconName } from "@/components/ui/Icon";
 
-export const trustBadges = [
-  { icon: "📦", label: "Diszkrét csomagolás", detail: "Semleges doboz, jelöletlen feladó" },
-  { icon: "🔞", label: "18+ biztonságos vásárlás", detail: "Felelős, jogszerű működés" },
-  { icon: "🚚", label: "Gyors szállítás", detail: "1–3 munkanapon belül" },
-  { icon: "🌱", label: "Kezdőbarát ajánlók", detail: "Kvíz és útmutatók segítenek" },
-  { icon: "🔒", label: "Bizalmas rendelés", detail: "Semleges banki megnevezés" },
-] as const;
+export const trustBadges: { icon: IconName; label: string; detail: string }[] = [
+  { icon: "package", label: "Diszkrét csomagolás", detail: "Semleges doboz, jelöletlen feladó" },
+  { icon: "shield", label: "18+ biztonságos vásárlás", detail: "Felelős, jogszerű működés" },
+  { icon: "truck", label: "Gyors szállítás", detail: "1–3 munkanapon belül" },
+  { icon: "sprout", label: "Kezdőbarát ajánlók", detail: "Útmutatók és termékkereső" },
+  { icon: "lock", label: "Bizalmas rendelés", detail: "Semleges banki megnevezés" },
+];
 
 export function TrustBadge({
   icon,
@@ -14,7 +15,7 @@ export function TrustBadge({
   detail,
   className,
 }: {
-  icon: string;
+  icon: IconName;
   label: string;
   detail?: string;
   className?: string;
@@ -22,16 +23,14 @@ export function TrustBadge({
   return (
     <div
       className={cn(
-        "glass flex items-center gap-3 rounded-2xl px-4 py-3 shadow-soft",
+        "flex items-start gap-3 rounded-xl border border-noir-900/8 bg-champagne-50 px-4 py-3.5",
         className,
       )}
     >
-      <span aria-hidden className="text-xl">
-        {icon}
-      </span>
+      <Icon name={icon} size={22} className="mt-0.5 text-plum-600" />
       <div>
-        <p className="text-sm font-semibold text-plum-900">{label}</p>
-        {detail && <p className="text-xs text-noir-500">{detail}</p>}
+        <p className="text-[13px] font-medium text-noir-900">{label}</p>
+        {detail && <p className="mt-0.5 text-xs leading-relaxed text-noir-500">{detail}</p>}
       </div>
     </div>
   );

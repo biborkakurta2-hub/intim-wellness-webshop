@@ -41,7 +41,7 @@ export function AdminCategoryToggle() {
       {categories.map((category) => (
         <div
           key={category.slug}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-white/80 px-5 py-4 shadow-soft ring-1 ring-plum-100/60"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-noir-900/8 bg-champagne-50 px-5 py-4"
         >
           <div>
             <p className="flex items-center gap-2 font-medium text-noir-900">
@@ -62,9 +62,9 @@ export function AdminCategoryToggle() {
           </label>
 
           {confirming === category.slug && (
-            <div className="w-full rounded-2xl bg-rose-50 p-4 ring-1 ring-rose-200">
-              <p className="text-sm font-semibold text-rose-900">
-                ⚠ Jogi megfelelőségi megerősítés szükséges
+            <div className="w-full rounded-2xl bg-burgundy-50 p-4 ring-1 ring-burgundy-200">
+              <p className="text-sm font-medium text-burgundy-900">
+                Jogi megfelelőségi megerősítés szükséges
               </p>
               <p className="mt-1 text-xs leading-relaxed text-noir-700">
                 Ez a kategória (pl. aroma/party termékek) csak akkor engedélyezhető,

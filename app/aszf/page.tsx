@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="font-display text-3xl font-semibold text-plum-950">
+      <h1 className="font-display text-3xl text-noir-900">
         Általános Szerződési Feltételek
       </h1>
       <p className="mt-2 text-sm text-noir-400">
@@ -18,13 +18,13 @@ export default function TermsPage() {
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-noir-700">
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             1. Üzemeltető
           </h2>
           <p>[Cégnév, székhely, cégjegyzékszám, adószám, tárhelyszolgáltató adatai.]</p>
         </section>
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             2. Korhatár
           </h2>
           <p>
@@ -34,7 +34,7 @@ export default function TermsPage() {
           </p>
         </section>
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             3. Rendelés és fizetés
           </h2>
           <p>
@@ -43,7 +43,7 @@ export default function TermsPage() {
           </p>
         </section>
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             4. Elállási jog
           </h2>
           <p>
@@ -54,13 +54,13 @@ export default function TermsPage() {
           </p>
         </section>
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             5. Szavatosság és jótállás
           </h2>
           <p>[Kellékszavatosság, termékszavatosság és jótállás feltételei.]</p>
         </section>
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             6. Panaszkezelés
           </h2>
           <p>

@@ -16,7 +16,7 @@ export default function FaqPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <header className="mb-10 text-center">
-        <h1 className="font-display text-3xl font-semibold text-plum-950 sm:text-4xl">
+        <h1 className="font-display text-3xl text-noir-900 sm:text-4xl">
           Gyakori kérdések
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-noir-500">
@@ -30,7 +30,7 @@ export default function FaqPage() {
       <div className="space-y-10">
         {faqGroups.map((group) => (
           <section key={group.id} id={group.id} className="scroll-mt-24">
-            <h2 className="mb-4 font-display text-xl font-semibold text-plum-950">
+            <h2 className="mb-4 font-display text-xl text-noir-900">
               {group.title}
             </h2>
             <FAQAccordion items={group.items} />
@@ -38,8 +38,8 @@ export default function FaqPage() {
         ))}
       </div>
 
-      <div className="mt-14 rounded-4xl bg-plum-50 p-8 text-center">
-        <h2 className="font-display text-xl font-semibold text-plum-950">
+      <div className="mt-14 rounded-2xl border border-noir-900/8 bg-champagne-100/50 p-8 text-center">
+        <h2 className="font-display text-xl text-noir-900">
           Nem találtad a választ?
         </h2>
         <p className="mt-2 text-sm text-noir-600">

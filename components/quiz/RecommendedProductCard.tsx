@@ -7,6 +7,7 @@ import type { ScoredProduct } from "@/types/quiz";
 import { formatPrice } from "@/lib/config";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/Icon";
 import { ProductImage } from "@/components/shop/ProductImage";
 import { MatchScore } from "./MatchScore";
 
@@ -50,43 +51,37 @@ export function RecommendedProductCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      className={`flex flex-col gap-4 rounded-3xl p-5 shadow-soft ring-2 transition-colors sm:flex-row ${
-        selected ? "bg-white ring-plum-400" : "bg-white/60 ring-transparent"
+      className={`flex flex-col gap-4 rounded-2xl border p-5 transition-colors sm:flex-row ${
+        selected ? "border-noir-900/25 bg-champagne-50" : "border-noir-900/8 bg-champagne-50/50"
       }`}
     >
       <Link href={`/termekek/${product.slug}`} className="shrink-0">
-        <ProductImage
-          product={product}
-          className="h-36 w-full rounded-2xl sm:h-36 sm:w-36"
-          iconClassName="text-4xl"
-        />
+        <ProductImage product={product} className="h-36 w-full rounded-xl sm:h-36 sm:w-36" iconSize={38} />
       </Link>
 
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-plum-500">
-              {product.brand}
-            </p>
+            <p className="eyebrow text-noir-400">{product.brand}</p>
             <Link href={`/termekek/${product.slug}`}>
-              <h3 className="font-display text-lg font-semibold text-noir-900 hover:text-plum-800">
+              <h3 className="font-display text-lg text-noir-900 hover:text-plum-700">
                 {product.name}
               </h3>
             </Link>
-            <p className="mt-0.5 text-lg font-semibold text-plum-900">
+            <p className="mt-0.5 font-display text-lg text-noir-900">
               {formatPrice(product.price)}
             </p>
           </div>
           <div className="text-center">
             <MatchScore score={scored.matchScore} size={64} />
-            <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-noir-500">
+            <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-noir-400">
               egyezés
             </p>
           </div>
         </div>
 
-        <div className="mt-2 rounded-2xl bg-plum-50/80 px-3.5 py-2.5">
-          <p className="text-xs font-semibold text-plum-800">Miért ajánljuk neked?</p>
+        <div className="mt-2 rounded-xl bg-champagne-100/70 px-3.5 py-2.5">
+          <p className="text-xs font-medium text-noir-800">Miért ajánljuk?</p>
           <p className="mt-0.5 text-xs leading-relaxed text-noir-600">
             Jó választás lehet, mert {scored.reasons.join(", ")}.
           </p>
@@ -102,19 +97,21 @@ export function RecommendedProductCard({
           ))}
         </div>
 
-        <div className="mt-3.5 flex flex-wrap gap-2">
+        <div className="mt-3.5 flex flex-wrap items-center gap-2">
           <Button size="sm" variant={selected ? "secondary" : "primary"} onClick={onToggle}>
-            {selected ? "✓ Kiválasztva" : "Ezt választom"}
+            {selected && <Icon name="check" size={15} />}
+            {selected ? "Kiválasztva" : "Kiválasztom"}
           </Button>
           <Link
             href={`/termekek/${product.slug}`}
-            className="inline-flex items-center rounded-full border border-plum-200 px-3.5 py-1.5 text-sm font-medium text-plum-800 transition-colors hover:border-plum-400 hover:bg-plum-50"
+            className="inline-flex items-center rounded-full border border-noir-200 px-4 py-2 text-[13px] font-medium text-noir-700 transition-colors hover:border-noir-400 hover:text-noir-900"
           >
             Részletek
           </Link>
           {onSwap && (
             <Button size="sm" variant="ghost" onClick={onSwap}>
-              ↻ Másikat mutass
+              <Icon name="swap" size={15} />
+              Másikat
             </Button>
           )}
         </div>

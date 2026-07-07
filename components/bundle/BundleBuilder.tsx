@@ -8,12 +8,13 @@ import { formatPrice } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { ProductImage } from "@/components/shop/ProductImage";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { BundleSummary } from "./BundleSummary";
 
 interface BundleTemplate {
   id: string;
   name: string;
-  icon: string;
+  icon: IconName;
   description: string;
   slots: { label: string; filter: (product: Product) => boolean }[];
 }
@@ -22,7 +23,7 @@ const templates: BundleTemplate[] = [
   {
     id: "beginner",
     name: "Kezdő szett",
-    icon: "🌱",
+    icon: "sprout",
     description: "Az első felfedezéshez: kezdőbarát játék, síkosító, ápolás.",
     slots: [
       { label: "Kezdőbarát játék", filter: (p) => p.beginnerFriendly && ["vibratorok", "mupeniszek", "ferfi-jatekszerek"].includes(p.category) },
@@ -33,7 +34,7 @@ const templates: BundleTemplate[] = [
   {
     id: "couples",
     name: "Páros szett",
-    icon: "❤",
+    icon: "couples",
     description: "Közös élményekhez: páros játék, masszázs, síkosító.",
     slots: [
       { label: "Páros játék", filter: (p) => p.category === "paros-jatekok" },
@@ -45,7 +46,7 @@ const templates: BundleTemplate[] = [
   {
     id: "premium-solo",
     name: "Prémium szóló szett",
-    icon: "💎",
+    icon: "gem",
     description: "Prémium élmény önmagadnak: luxus játék és kiegészítők.",
     slots: [
       { label: "Prémium játék", filter: (p) => (p.premium || p.luxury) && ["vibratorok", "mupeniszek", "ferfi-jatekszerek"].includes(p.category) },
@@ -57,7 +58,7 @@ const templates: BundleTemplate[] = [
   {
     id: "lingerie-toy",
     name: "Fehérnemű + játék szett",
-    icon: "🎀",
+    icon: "lingerie",
     description: "A teljes esti hangulat: fehérnemű, harisnya és játék.",
     slots: [
       { label: "Fehérnemű", filter: (p) => p.category === "fehernemuk" },
@@ -68,7 +69,7 @@ const templates: BundleTemplate[] = [
   {
     id: "lube-care",
     name: "Síkosító + ápolás szett",
-    icon: "💧",
+    icon: "droplet",
     description: "A két elengedhetetlen alap, kedvezménnyel.",
     slots: [
       { label: "Síkosító", filter: (p) => p.category === "sikositok" },
@@ -79,7 +80,7 @@ const templates: BundleTemplate[] = [
   {
     id: "gift",
     name: "Ajándék szett",
-    icon: "🎁",
+    icon: "gift",
     description: "Ízléses meglepetés: kész csomag vagy saját válogatás.",
     slots: [
       { label: "Fő ajándék", filter: (p) => p.category === "ajandekcsomagok" || p.isBestseller },
@@ -127,18 +128,22 @@ export function BundleBuilder() {
               onClick={() => switchTemplate(item.id)}
               aria-pressed={item.id === templateId}
               className={cn(
-                "rounded-3xl p-4 text-left shadow-soft ring-2 transition-all",
+                "rounded-2xl border p-4 text-left transition-colors",
                 item.id === templateId
-                  ? "bg-plum-800 text-champagne-50 ring-plum-800"
-                  : "glass ring-transparent hover:ring-plum-300",
+                  ? "border-noir-900 bg-noir-900 text-champagne-50"
+                  : "border-noir-900/10 bg-champagne-50 hover:border-noir-400",
               )}
             >
-              <span aria-hidden className="text-xl">{item.icon}</span>
-              <p className="mt-1 text-sm font-semibold">{item.name}</p>
+              <Icon
+                name={item.icon}
+                size={22}
+                className={item.id === templateId ? "text-gold-300" : "text-plum-600"}
+              />
+              <p className="mt-2.5 text-sm font-medium">{item.name}</p>
               <p
                 className={cn(
-                  "mt-0.5 text-xs",
-                  item.id === templateId ? "text-champagne-200/80" : "text-noir-500",
+                  "mt-0.5 text-xs leading-relaxed",
+                  item.id === templateId ? "text-champagne-200/75" : "text-noir-500",
                 )}
               >
                 {item.description}
@@ -160,17 +165,15 @@ export function BundleBuilder() {
                 <div className="mb-3 flex items-center gap-2">
                   <span
                     className={cn(
-                      "flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold",
+                      "flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold",
                       selectedSlug
-                        ? "bg-emerald-500 text-white"
-                        : "bg-plum-100 text-plum-700",
+                        ? "bg-noir-900 text-champagne-50"
+                        : "border border-noir-300 text-noir-500",
                     )}
                   >
-                    {selectedSlug ? "✓" : slotIndex + 1}
+                    {selectedSlug ? <Icon name="check" size={14} strokeWidth={2} /> : slotIndex + 1}
                   </span>
-                  <h3 className="font-display text-lg font-semibold text-plum-950">
-                    {slot.label}
-                  </h3>
+                  <h3 className="font-display text-lg text-noir-900">{slot.label}</h3>
                 </div>
                 <div className="flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-thin">
                   {candidates.map((product) => {
@@ -184,21 +187,21 @@ export function BundleBuilder() {
                         onClick={() => selectProduct(slotIndex, product.slug)}
                         aria-pressed={active}
                         className={cn(
-                          "w-40 shrink-0 snap-start overflow-hidden rounded-3xl bg-white/80 text-left shadow-soft ring-2 transition-colors",
-                          active ? "ring-plum-500" : "ring-transparent hover:ring-plum-200",
+                          "w-40 shrink-0 snap-start overflow-hidden rounded-2xl border bg-champagne-50 text-left transition-colors",
+                          active ? "border-noir-900" : "border-noir-900/10 hover:border-noir-300",
                         )}
                       >
                         <div className="relative">
-                          <ProductImage product={product} className="h-28 w-full" iconClassName="text-3xl" />
+                          <ProductImage product={product} className="h-28 w-full" iconSize={30} />
                           <AnimatePresence>
                             {active && (
                               <motion.span
                                 initial={{ scale: 0 }}
                                 animate={{ scale: 1 }}
                                 exit={{ scale: 0 }}
-                                className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-xs text-white"
+                                className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-noir-900 text-champagne-50"
                               >
-                                ✓
+                                <Icon name="check" size={13} strokeWidth={2} />
                               </motion.span>
                             )}
                           </AnimatePresence>
@@ -207,11 +210,11 @@ export function BundleBuilder() {
                           <p className="line-clamp-2 text-xs font-medium text-noir-900">
                             {product.name}
                           </p>
-                          <p className="mt-1 text-sm font-semibold text-plum-900">
+                          <p className="mt-1 font-display text-sm text-noir-900">
                             {formatPrice(product.price)}
                           </p>
                           {product.beginnerFriendly && (
-                            <Badge variant="success" className="mt-1">🌱 Kezdőbarát</Badge>
+                            <Badge variant="success" className="mt-1.5">Kezdőbarát</Badge>
                           )}
                         </div>
                       </motion.button>

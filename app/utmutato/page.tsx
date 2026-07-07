@@ -13,7 +13,7 @@ export default function BlogListPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <header className="mb-10 text-center">
-        <h1 className="font-display text-3xl font-semibold text-plum-950 sm:text-4xl">
+        <h1 className="font-display text-3xl text-noir-900 sm:text-4xl">
           Útmutatók és tudástár
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-noir-500">
@@ -27,7 +27,7 @@ export default function BlogListPage() {
           <Link
             key={post.slug}
             href={`/utmutato/${post.slug}`}
-            className="group flex flex-col rounded-3xl bg-white/80 p-6 shadow-soft ring-1 ring-plum-100/60 transition-all hover:-translate-y-1 hover:shadow-glow"
+            className="group flex flex-col rounded-2xl border border-noir-900/8 bg-champagne-50 p-6 transition-all hover:-translate-y-1 hover:shadow-glow"
           >
             <Badge variant="plum" className="self-start">{post.category}</Badge>
             <h2 className="mt-3 font-display text-lg font-semibold leading-snug text-noir-900 group-hover:text-plum-800">

@@ -72,7 +72,7 @@ export default async function ProductPage({
 
       {pairsWellWith.length > 0 && (
         <section className="mt-16">
-          <h2 className="mb-5 font-display text-2xl font-semibold text-plum-950">
+          <h2 className="mb-5 font-display text-2xl text-noir-900">
             Tökéletes párosítás
           </h2>
           <p className="-mt-3 mb-5 text-sm text-noir-500">
@@ -84,7 +84,7 @@ export default async function ProductPage({
 
       {similar.length > 0 && (
         <section className="mt-16">
-          <h2 className="mb-5 font-display text-2xl font-semibold text-plum-950">
+          <h2 className="mb-5 font-display text-2xl text-noir-900">
             Hasonló termékek
           </h2>
           <ProductGrid products={similar} />

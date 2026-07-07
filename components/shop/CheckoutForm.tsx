@@ -8,6 +8,7 @@ import { formatPrice, shopConfig, type ShippingMethodId } from "@/lib/config";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Icon } from "@/components/ui/Icon";
 
 /**
  * Mock checkout flow. The payment step is a placeholder wired for a Stripe
@@ -49,11 +50,11 @@ export function CheckoutForm() {
 
   if (lines.length === 0) {
     return (
-      <div className="glass mx-auto max-w-lg rounded-4xl p-10 text-center">
-        <span aria-hidden className="text-4xl">🛍</span>
-        <h1 className="mt-3 font-display text-2xl font-semibold text-plum-950">
-          A kosarad üres
-        </h1>
+      <div className="mx-auto max-w-lg rounded-2xl border border-noir-900/8 bg-champagne-50 p-10 text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-noir-900/10 text-noir-400">
+          <Icon name="bag" size={26} />
+        </span>
+        <h1 className="mt-4 font-display text-2xl text-noir-900">A kosarad üres</h1>
         <p className="mt-2 text-sm text-noir-500">
           Nézz körül a termékeink között, vagy kérj személyre szabott ajánlást.
         </p>
@@ -73,8 +74,8 @@ export function CheckoutForm() {
     <form onSubmit={submit} className="grid gap-8 lg:grid-cols-[1fr_400px]">
       <div className="space-y-8">
         {/* Contact */}
-        <section className="rounded-3xl bg-white/80 p-6 shadow-soft ring-1 ring-plum-100/60">
-          <h2 className="font-display text-lg font-semibold text-plum-950">1. Elérhetőség</h2>
+        <section className="rounded-2xl border border-noir-900/8 bg-champagne-50 p-6">
+          <h2 className="font-display text-lg text-noir-900">1. Elérhetőség</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="email">E-mail cím *</Label>
@@ -85,22 +86,23 @@ export function CheckoutForm() {
               <Input id="phone" type="tel" required placeholder="+36 30 123 4567" autoComplete="tel" />
             </div>
           </div>
-          <p className="mt-3 text-xs text-noir-500">
-            🔒 Adataidat bizalmasan kezeljük, csak a rendelés teljesítéséhez használjuk.
+          <p className="mt-3 flex items-center gap-1.5 text-xs text-noir-500">
+            <Icon name="lock" size={14} />
+            Adataidat bizalmasan kezeljük, csak a rendelés teljesítéséhez használjuk.
           </p>
         </section>
 
         {/* Shipping */}
-        <section className="rounded-3xl bg-white/80 p-6 shadow-soft ring-1 ring-plum-100/60">
-          <h2 className="font-display text-lg font-semibold text-plum-950">2. Szállítás</h2>
+        <section className="rounded-2xl border border-noir-900/8 bg-champagne-50 p-6">
+          <h2 className="font-display text-lg text-noir-900">2. Szállítás</h2>
           <div className="mt-4 space-y-2">
             {shopConfig.shipping.methods.map((item) => (
               <label
                 key={item.id}
                 className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors ${
                   shippingMethod === item.id
-                    ? "border-plum-500 bg-plum-50"
-                    : "border-plum-100 hover:border-plum-300"
+                    ? "border-noir-900 bg-champagne-100"
+                    : "border-noir-900/10 hover:border-noir-300"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -109,14 +111,14 @@ export function CheckoutForm() {
                     name="shipping"
                     checked={shippingMethod === item.id}
                     onChange={() => setShippingMethod(item.id)}
-                    className="accent-plum-700"
+                    className="accent-noir-900"
                   />
                   <span>
                     <span className="block font-medium text-noir-900">{item.name}</span>
                     <span className="text-xs text-noir-500">{item.eta}</span>
                   </span>
                 </span>
-                <span className="font-semibold text-plum-900">
+                <span className="font-medium text-noir-900">
                   {totals.shippingEstimate === 0 ? "Ingyenes" : formatPrice(item.price)}
                 </span>
               </label>
@@ -147,7 +149,7 @@ export function CheckoutForm() {
               type="checkbox"
               checked={billingSame}
               onChange={(event) => setBillingSame(event.target.checked)}
-              className="h-4 w-4 rounded accent-plum-700"
+              className="h-4 w-4 rounded accent-noir-900"
             />
             A számlázási cím megegyezik a szállítási címmel
           </label>
@@ -172,39 +174,46 @@ export function CheckoutForm() {
             </div>
           )}
 
-          <div className="mt-4 rounded-2xl bg-plum-50 px-4 py-3 text-sm text-plum-900">
-            📦 <strong>Diszkrét csomagolás – alapértelmezetten.</strong> Semleges
-            doboz, jelöletlen tartalom, feladóként „{shopConfig.shipping.senderName}”
-            szerepel.
+          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-noir-900/8 bg-champagne-100/60 px-4 py-3 text-sm text-noir-700">
+            <Icon name="package" size={18} className="mt-px shrink-0 text-plum-600" />
+            <span>
+              <strong className="font-medium text-noir-900">
+                Diszkrét csomagolás alapértelmezetten.
+              </strong>{" "}
+              Semleges doboz, jelöletlen tartalom, feladóként „
+              {shopConfig.shipping.senderName}” szerepel.
+            </span>
           </div>
         </section>
 
         {/* Payment placeholder */}
-        <section className="rounded-3xl bg-white/80 p-6 shadow-soft ring-1 ring-plum-100/60">
-          <h2 className="font-display text-lg font-semibold text-plum-950">3. Fizetés</h2>
-          <div className="mt-4 rounded-2xl border-2 border-dashed border-plum-200 p-5 text-center">
-            <p className="text-sm font-medium text-noir-800">💳 Demó fizetési integráció</p>
+        <section className="rounded-2xl border border-noir-900/8 bg-champagne-50 p-6">
+          <h2 className="font-display text-lg text-noir-900">3. Fizetés</h2>
+          <div className="mt-4 rounded-2xl border-2 border-dashed border-noir-200 p-5 text-center">
+            <Icon name="lock" size={20} className="mx-auto text-noir-400" />
+            <p className="mt-2 text-sm font-medium text-noir-800">Demó fizetési integráció</p>
             <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-noir-500">
               Éles környezetben itt jelenik meg a Stripe kártyás fizetés – az
               integráció úgy készült, hogy magyar szolgáltatók (Barion, SimplePay)
               később bővítményként hozzáadhatók legyenek.
             </p>
             <div className="mt-3 flex justify-center gap-2 text-xs text-noir-400">
-              <span className="rounded-lg border border-plum-100 px-2.5 py-1">Stripe (demó)</span>
-              <span className="rounded-lg border border-plum-100 px-2.5 py-1">Barion – hamarosan</span>
-              <span className="rounded-lg border border-plum-100 px-2.5 py-1">SimplePay – hamarosan</span>
+              <span className="rounded-lg border border-noir-900/10 px-2.5 py-1">Stripe (demó)</span>
+              <span className="rounded-lg border border-noir-900/10 px-2.5 py-1">Barion – hamarosan</span>
+              <span className="rounded-lg border border-noir-900/10 px-2.5 py-1">SimplePay – hamarosan</span>
             </div>
           </div>
-          <p className="mt-3 text-xs text-noir-500">
-            🔒 A bankszámlakivonaton semleges megnevezés jelenik meg.
+          <p className="mt-3 flex items-center gap-1.5 text-xs text-noir-500">
+            <Icon name="lock" size={14} />
+            A bankszámlakivonaton semleges megnevezés jelenik meg.
           </p>
         </section>
       </div>
 
       {/* Order summary */}
       <aside>
-        <div className="glass sticky top-20 rounded-3xl p-6 shadow-soft">
-          <h2 className="font-display text-lg font-semibold text-plum-950">Rendelésed</h2>
+        <div className="sticky top-20 rounded-2xl border border-noir-900/8 bg-champagne-100/50 p-6">
+          <h2 className="font-display text-lg text-noir-900">Rendelésed</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {lines.map((line) => (
               <li key={line.slug} className="flex justify-between gap-3">
@@ -219,10 +228,10 @@ export function CheckoutForm() {
           </ul>
 
           {/* Coupon */}
-          <div className="mt-4 border-t border-plum-100 pt-4">
+          <div className="mt-4 border-t border-noir-900/8 pt-4">
             {couponCode ? (
               <div className="flex items-center justify-between text-sm">
-                <Badge variant="success">✓ {couponCode}</Badge>
+                <Badge variant="success"><Icon name="check" size={13} /> {couponCode}</Badge>
                 <button
                   type="button"
                   onClick={clearCoupon}
@@ -245,24 +254,24 @@ export function CheckoutForm() {
                     Beváltás
                   </Button>
                 </div>
-                {couponError && <p className="mt-1.5 text-xs text-rose-700">{couponError}</p>}
+                {couponError && <p className="mt-1.5 text-xs text-burgundy-700">{couponError}</p>}
               </>
             )}
           </div>
 
-          <div className="mt-4 space-y-1.5 border-t border-plum-100 pt-4 text-sm">
+          <div className="mt-4 space-y-1.5 border-t border-noir-900/8 pt-4 text-sm">
             <div className="flex justify-between text-noir-600">
               <span>Részösszeg</span>
               <span>{formatPrice(totals.subtotal)}</span>
             </div>
             {totals.bundleDiscount > 0 && (
-              <div className="flex justify-between font-medium text-emerald-700">
+              <div className="flex justify-between font-medium text-plum-700">
                 <span>Csomagkedvezmény (−{totals.bundlePercent}%)</span>
                 <span>−{formatPrice(totals.bundleDiscount)}</span>
               </div>
             )}
             {totals.couponDiscount > 0 && (
-              <div className="flex justify-between font-medium text-emerald-700">
+              <div className="flex justify-between font-medium text-plum-700">
                 <span>Kupon (−{totals.couponPercent}%)</span>
                 <span>−{formatPrice(totals.couponDiscount)}</span>
               </div>
@@ -271,7 +280,7 @@ export function CheckoutForm() {
               <span>Szállítás ({method.name})</span>
               <span>{shippingFee === 0 ? "Ingyenes" : formatPrice(shippingFee)}</span>
             </div>
-            <div className="flex justify-between border-t border-plum-100 pt-2 text-lg font-semibold text-plum-950">
+            <div className="flex justify-between border-t border-noir-900/8 pt-2 font-display text-lg text-noir-900">
               <span>Fizetendő</span>
               <span>{formatPrice(grandTotal)}</span>
             </div>

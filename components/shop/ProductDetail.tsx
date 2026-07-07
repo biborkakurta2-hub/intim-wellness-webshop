@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/config";
 import { useCart } from "@/lib/cart/store";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Icon } from "@/components/ui/Icon";
 import { ProductImage } from "./ProductImage";
 import { Rating } from "./Rating";
 import { ProductBadges } from "./DiscountBadge";
@@ -82,8 +83,8 @@ export function ProductDetail({ product }: { product: Product }) {
         >
           <ProductImage
             product={product}
-            className="aspect-square w-full rounded-4xl shadow-soft"
-            iconClassName="text-7xl"
+            className="aspect-square w-full rounded-2xl"
+            iconSize={72}
           />
         </motion.div>
         <div className="mt-3 flex gap-3">
@@ -93,15 +94,11 @@ export function ProductDetail({ product }: { product: Product }) {
               type="button"
               onClick={() => setActiveImage(index)}
               aria-label={`${index + 1}. kép megjelenítése`}
-              className={`overflow-hidden rounded-2xl ring-2 transition-all ${
-                activeImage === index ? "ring-plum-500" : "ring-transparent hover:ring-plum-200"
+              className={`overflow-hidden rounded-xl border transition-colors ${
+                activeImage === index ? "border-noir-900" : "border-noir-900/10 hover:border-noir-300"
               }`}
             >
-              <ProductImage
-                product={product}
-                className="h-16 w-16 sm:h-20 sm:w-20"
-                iconClassName="text-2xl"
-              />
+              <ProductImage product={product} className="h-16 w-16 sm:h-20 sm:w-20" iconSize={26} />
             </button>
           ))}
         </div>
@@ -113,18 +110,14 @@ export function ProductDetail({ product }: { product: Product }) {
       {/* Info */}
       <div>
         <ProductBadges product={product} max={4} />
-        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-plum-500">
-          {product.brand}
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold text-plum-950">
-          {product.name}
-        </h1>
-        <div className="mt-2">
+        <p className="mt-4 eyebrow text-noir-400">{product.brand}</p>
+        <h1 className="mt-1.5 font-display text-3xl text-noir-900">{product.name}</h1>
+        <div className="mt-2.5">
           <Rating value={product.rating} count={product.reviewCount} />
         </div>
 
-        <div className="mt-4 flex items-baseline gap-3">
-          <span className="text-3xl font-semibold text-plum-900">
+        <div className="mt-5 flex items-baseline gap-3">
+          <span className="font-display text-3xl text-noir-900">
             {formatPrice(product.price)}
           </span>
           {product.compareAtPrice && (
@@ -135,16 +128,17 @@ export function ProductDetail({ product }: { product: Product }) {
         </div>
 
         <p
-          className={`mt-2 text-sm font-medium ${
+          className={`mt-2 flex items-center gap-1.5 text-sm font-medium ${
             product.stock > 5
-              ? "text-emerald-700"
+              ? "text-plum-700"
               : product.stock > 0
-                ? "text-amber-700"
-                : "text-rose-700"
+                ? "text-gold-700"
+                : "text-burgundy-700"
           }`}
         >
+          {product.stock > 0 && <Icon name="check" size={15} />}
           {product.stock > 5
-            ? "✓ Raktáron – 1–3 munkanapon belül nálad lehet"
+            ? "Raktáron – 1–3 munkanapon belül nálad lehet"
             : product.stock > 0
               ? `Utolsó ${product.stock} darab`
               : "Jelenleg nem elérhető"}
@@ -159,6 +153,7 @@ export function ProductDetail({ product }: { product: Product }) {
             disabled={product.stock === 0}
             onClick={() => addProduct(product)}
           >
+            <Icon name="bag" size={17} />
             Kosárba teszem
           </Button>
           <Button
@@ -167,20 +162,21 @@ export function ProductDetail({ product }: { product: Product }) {
             onClick={() => setWishlisted((value) => !value)}
             aria-pressed={wishlisted}
           >
-            {wishlisted ? "♥ Kívánságlistán" : "♡ Kívánságlistára"}
+            <Icon name="heart" size={17} className={wishlisted ? "fill-burgundy-500 text-burgundy-500" : ""} />
+            {wishlisted ? "Kívánságlistán" : "Kívánságlistára"}
           </Button>
         </div>
 
-        <div className="mt-5 flex items-center gap-2 rounded-2xl bg-plum-50 px-4 py-3 text-sm text-plum-900">
-          <span aria-hidden>📦</span>
+        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-noir-900/8 bg-champagne-100/60 px-4 py-3 text-sm text-noir-700">
+          <Icon name="package" size={18} className="mt-px shrink-0 text-plum-600" />
           Diszkrét, jelöletlen csomagolásban szállítjuk, semleges feladóval – a
           futár sem tudja, mi van a dobozban.
         </div>
 
         {/* Specs */}
         <section className="mt-8">
-          <h2 className="font-display text-lg font-semibold text-plum-950">Jellemzők</h2>
-          <dl className="mt-3 divide-y divide-plum-100 rounded-3xl bg-white/70 px-5 shadow-soft ring-1 ring-plum-100/60">
+          <h2 className="font-display text-lg text-noir-900">Jellemzők</h2>
+          <dl className="mt-3 divide-y divide-noir-900/8 rounded-2xl border border-noir-900/8 bg-champagne-50 px-5">
             {specs.map((spec) => (
               <div key={spec.label} className="flex justify-between gap-6 py-3 text-sm">
                 <dt className="text-noir-500">{spec.label}</dt>
@@ -193,13 +189,11 @@ export function ProductDetail({ product }: { product: Product }) {
         {/* Included */}
         {product.includedItems.length > 0 && (
           <section className="mt-6">
-            <h2 className="font-display text-lg font-semibold text-plum-950">
-              A doboz tartalma
-            </h2>
+            <h2 className="font-display text-lg text-noir-900">A doboz tartalma</h2>
             <ul className="mt-3 space-y-1.5 text-sm text-noir-600">
               {product.includedItems.map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <span aria-hidden className="text-plum-400">✓</span>
+                  <Icon name="check" size={15} className="shrink-0 text-plum-500" />
                   {item}
                 </li>
               ))}
@@ -209,17 +203,19 @@ export function ProductDetail({ product }: { product: Product }) {
 
         {/* Care + safety */}
         <section className="mt-6 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-3xl bg-champagne-100/70 p-5">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-champagne-900">
-              🫧 Tisztítás és ápolás
+          <div className="rounded-2xl border border-noir-900/8 bg-champagne-100/50 p-5">
+            <h3 className="flex items-center gap-2 text-sm font-medium text-noir-900">
+              <Icon name="spray" size={17} className="text-plum-600" />
+              Tisztítás és ápolás
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-noir-600">
               {product.cleaningInstructions}
             </p>
           </div>
-          <div className="rounded-3xl bg-rose-50 p-5">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-rose-900">
-              🛡 Biztonsági tudnivalók
+          <div className="rounded-2xl border border-noir-900/8 bg-champagne-100/50 p-5">
+            <h3 className="flex items-center gap-2 text-sm font-medium text-noir-900">
+              <Icon name="shield" size={17} className="text-plum-600" />
+              Biztonsági tudnivalók
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-noir-600">{product.safetyNotes}</p>
           </div>
@@ -227,7 +223,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
         {(product.vegan || product.fragranceFree) && (
           <div className="mt-4 flex gap-2">
-            {product.vegan && <Badge variant="success">🌿 Vegán</Badge>}
+            {product.vegan && <Badge variant="success">Vegán</Badge>}
             {product.fragranceFree && <Badge variant="success">Illatmentes</Badge>}
           </div>
         )}

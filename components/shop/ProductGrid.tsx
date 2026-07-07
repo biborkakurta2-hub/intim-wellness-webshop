@@ -1,6 +1,7 @@
 import type { Product } from "@/types/product";
 import { ProductCard } from "./ProductCard";
 import { cn } from "@/lib/utils";
+import { Icon } from "@/components/ui/Icon";
 
 export function ProductGrid({
   products,
@@ -13,11 +14,9 @@ export function ProductGrid({
 }) {
   if (products.length === 0) {
     return (
-      <div className="glass flex flex-col items-center gap-2 rounded-3xl px-6 py-16 text-center">
-        <span aria-hidden className="text-3xl">
-          🌸
-        </span>
-        <p className="text-noir-600">{emptyMessage}</p>
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-noir-900/8 bg-champagne-50 px-6 py-16 text-center">
+        <Icon name="search" size={26} className="text-noir-300" />
+        <p className="max-w-sm text-sm text-noir-500">{emptyMessage}</p>
       </div>
     );
   }

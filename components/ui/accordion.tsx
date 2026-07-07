@@ -26,7 +26,7 @@ export function FAQAccordion({
         return (
           <div
             key={item.question}
-            className="overflow-hidden rounded-2xl bg-white/80 shadow-soft ring-1 ring-plum-100/60"
+            className="overflow-hidden rounded-xl border border-noir-900/8 bg-champagne-50"
           >
             <button
               type="button"

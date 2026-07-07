@@ -75,8 +75,8 @@ const lubricantTypes: { value: LubricantType; label: string }[] = [
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <fieldset className="border-t border-plum-100 pt-4 first:border-t-0 first:pt-0">
-      <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-plum-600">
+    <fieldset className="border-t border-noir-900/8 pt-4 first:border-t-0 first:pt-0">
+      <legend className="mb-2 eyebrow text-noir-400">
         {title}
       </legend>
       {children}
@@ -99,11 +99,11 @@ export function FilterSidebar({
   return (
     <div className={cn("space-y-4", className)}>
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-lg font-semibold text-plum-950">Szűrők</h2>
+        <h2 className="font-display text-lg text-noir-900">Szűrők</h2>
         <button
           type="button"
           onClick={() => onChange(defaultFilters)}
-          className="text-xs font-medium text-plum-600 underline-offset-2 hover:underline"
+          className="text-xs font-medium text-noir-500 underline-offset-2 hover:underline"
         >
           Törlés
         </button>
@@ -124,8 +124,8 @@ export function FilterSidebar({
                 className={cn(
                   "rounded-full px-3 py-1 text-xs font-medium transition-colors",
                   filters.category === category.slug
-                    ? "bg-plum-800 text-champagne-50"
-                    : "bg-plum-50 text-plum-800 hover:bg-plum-100",
+                    ? "bg-noir-900 text-champagne-50"
+                    : "bg-champagne-100 text-noir-700 hover:bg-champagne-200",
                 )}
               >
                 {category.name}
@@ -147,8 +147,8 @@ export function FilterSidebar({
               className={cn(
                 "rounded-full px-3 py-1 text-xs font-medium transition-colors",
                 filters.audience === option.value
-                  ? "bg-rose-600 text-white"
-                  : "bg-rose-50 text-rose-800 hover:bg-rose-100",
+                  ? "bg-noir-900 text-champagne-50"
+                  : "bg-champagne-100 text-noir-700 hover:bg-champagne-200",
               )}
             >
               {option.label}
@@ -165,12 +165,12 @@ export function FilterSidebar({
           step={1000}
           value={filters.priceMax}
           onChange={(event) => set("priceMax", Number(event.target.value))}
-          className="w-full accent-plum-700"
+          className="w-full accent-noir-900"
           aria-label="Maximális ár"
         />
         <p className="mt-1 text-xs text-noir-500">
           Legfeljebb{" "}
-          <span className="font-semibold text-plum-800">
+          <span className="font-semibold text-noir-900">
             {new Intl.NumberFormat("hu-HU").format(filters.priceMax)} Ft
           </span>
         </p>
@@ -187,7 +187,7 @@ export function FilterSidebar({
                 type="checkbox"
                 checked={Boolean(filters[option.key])}
                 onChange={(event) => set(option.key, event.target.checked as never)}
-                className="h-4 w-4 rounded accent-plum-700"
+                className="h-4 w-4 rounded accent-noir-900"
               />
               {option.label}
             </label>
@@ -208,8 +208,8 @@ export function FilterSidebar({
               className={cn(
                 "rounded-full px-3 py-1 text-xs font-medium transition-colors",
                 filters.lubricantType === option.value
-                  ? "bg-champagne-600 text-white"
-                  : "bg-champagne-100 text-champagne-900 hover:bg-champagne-200",
+                  ? "bg-noir-900 text-champagne-50"
+                  : "bg-champagne-100 text-noir-700 hover:bg-champagne-200",
               )}
             >
               {option.label}
@@ -223,7 +223,7 @@ export function FilterSidebar({
           value={filters.brand ?? ""}
           onChange={(event) => set("brand", event.target.value || null)}
           aria-label="Márka szűrő"
-          className="w-full rounded-2xl border border-plum-200 bg-white px-3 py-2 text-sm"
+          className="w-full rounded-xl border border-noir-200 bg-champagne-50 px-3 py-2 text-sm"
         >
           <option value="">Minden márka</option>
           {brands.map((brand) => (

@@ -14,14 +14,14 @@ export default function AdminNewsletterPage() {
 
   return (
     <div>
-      <h1 className="mb-1 font-display text-xl font-semibold text-plum-950">
+      <h1 className="mb-1 font-display text-xl text-noir-900">
         Hírlevél feliratkozók
       </h1>
       <p className="mb-5 text-sm text-noir-500">
         A demóban az ezen az eszközön leadott feliratkozások látszanak.
       </p>
       {leads.length === 0 ? (
-        <div className="rounded-3xl bg-white/80 p-8 text-center text-sm text-noir-500 shadow-soft ring-1 ring-plum-100/60">
+        <div className="rounded-2xl border border-noir-900/8 bg-champagne-50 p-8 text-center text-sm text-noir-500">
           Még nincs feliratkozó. Próbáld ki a lábléc vagy a főoldal űrlapját!
         </div>
       ) : (
@@ -32,7 +32,7 @@ export default function AdminNewsletterPage() {
             .map((lead, index) => (
               <li
                 key={index}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white/80 px-5 py-3 text-sm shadow-soft ring-1 ring-plum-100/60"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-noir-900/8 bg-champagne-50 px-5 py-3 text-sm"
               >
                 <span className="font-medium text-noir-900">{lead.email}</span>
                 <span className="text-xs text-noir-500">

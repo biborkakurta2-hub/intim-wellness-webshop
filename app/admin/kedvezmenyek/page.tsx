@@ -26,8 +26,8 @@ export default function AdminDiscountsPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl bg-white/80 p-6 shadow-soft ring-1 ring-plum-100/60">
-        <h1 className="font-display text-xl font-semibold text-plum-950">
+      <section className="rounded-2xl border border-noir-900/8 bg-champagne-50 p-6">
+        <h1 className="font-display text-xl text-noir-900">
           Csomagkedvezmény sávok
         </h1>
         <p className="mt-1 text-sm text-noir-500">
@@ -60,7 +60,7 @@ export default function AdminDiscountsPage() {
               <span className="text-sm text-noir-500">%</span>
             </div>
           ))}
-          <div className="flex items-center gap-3 border-t border-plum-100 pt-3">
+          <div className="flex items-center gap-3 border-t border-noir-900/8 pt-3">
             <span className="w-32 text-sm font-medium text-noir-800">
               Teljes kvíz csomag
             </span>
@@ -77,19 +77,19 @@ export default function AdminDiscountsPage() {
           </div>
         </div>
         <Button className="mt-5" onClick={save}>
-          {saved ? "✓ Mentve (demó)" : "Mentés"}
+          {saved ? "Mentve (demó)" : "Mentés"}
         </Button>
       </section>
 
-      <section className="rounded-3xl bg-white/80 p-6 shadow-soft ring-1 ring-plum-100/60">
-        <h2 className="font-display text-lg font-semibold text-plum-950">Kuponkódok</h2>
+      <section className="rounded-2xl border border-noir-900/8 bg-champagne-50 p-6">
+        <h2 className="font-display text-lg text-noir-900">Kuponkódok</h2>
         <ul className="mt-4 space-y-2">
           {shopConfig.coupons.map((coupon) => (
             <li
               key={coupon.code}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-plum-50 px-4 py-3 text-sm"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-champagne-100 px-4 py-3 text-sm"
             >
-              <span className="font-mono font-semibold text-plum-900">{coupon.code}</span>
+              <span className="font-mono font-medium text-noir-900">{coupon.code}</span>
               <span className="text-noir-600">{coupon.description}</span>
               <Badge variant="gold">−{coupon.percent}%</Badge>
             </li>

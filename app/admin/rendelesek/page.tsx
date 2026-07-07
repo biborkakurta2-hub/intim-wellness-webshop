@@ -20,14 +20,14 @@ const statusVariant: Record<string, "plum" | "gold" | "success" | "rose"> = {
 export default function AdminOrdersPage() {
   return (
     <div>
-      <h1 className="mb-1 font-display text-xl font-semibold text-plum-950">Rendelések</h1>
+      <h1 className="mb-1 font-display text-xl text-noir-900">Rendelések</h1>
       <p className="mb-5 text-sm text-noir-500">
         Demó adatok – éles környezetben az Order tábla tartalma jelenik meg.
       </p>
-      <div className="overflow-x-auto rounded-3xl bg-white/80 shadow-soft ring-1 ring-plum-100/60">
+      <div className="overflow-x-auto rounded-2xl border border-noir-900/8 bg-champagne-50">
         <table className="w-full min-w-[560px] text-sm">
           <thead>
-            <tr className="border-b border-plum-100 text-left text-xs uppercase tracking-wider text-noir-500">
+            <tr className="border-b border-noir-900/10 text-left text-xs uppercase tracking-wider text-noir-500">
               <th className="px-5 py-3">Azonosító</th>
               <th className="px-5 py-3">Dátum</th>
               <th className="px-5 py-3">Tételek</th>

@@ -18,22 +18,22 @@ const occasions: Record<
     title: "Valentin-napi ajándékkalauz",
     subtitle:
       "Romantikus, ízléses meglepetések pároknak – a masszázsolajtól a közös élményt adó szettekig. Diszkrét csomagolásban, hogy a meglepetés tényleg meglepetés maradjon.",
-    badge: "💝 Valentin-nap",
-    gradient: "from-rose-500 via-burgundy-500 to-plum-700",
+    badge: "Valentin-nap",
+    gradient: "from-burgundy-900 via-noir-900 to-plum-900",
   },
   karacsony: {
     title: "Karácsonyi ajándékkalauz",
     subtitle:
-      "Elegáns ajándékdobozok és prémium válogatások a fa alá – természetesen teljesen semleges csomagolásban.",
-    badge: "🎄 Karácsony",
-    gradient: "from-burgundy-700 via-plum-700 to-gold-400",
+      "Elegáns ajándékdobozok és prémium válogatások az ünnepekre – természetesen teljesen semleges csomagolásban.",
+    badge: "Karácsony",
+    gradient: "from-noir-950 via-burgundy-900 to-gold-900",
   },
   szulinap: {
     title: "Születésnapi ajándékötletek",
     subtitle:
       "Játékos és kényeztető ajándékok születésnapra – kezdőbarát válogatással, hogy biztosan ne lőj mellé.",
-    badge: "🎂 Születésnap",
-    gradient: "from-plum-600 via-rose-400 to-champagne-300",
+    badge: "Születésnap",
+    gradient: "from-plum-900 via-noir-900 to-noir-800",
   },
 };
 
@@ -81,31 +81,31 @@ export default async function GiftOccasionPage({
         <div className="absolute inset-0 bg-noir-950/30" />
         <div className="relative mx-auto max-w-2xl">
           <Badge variant="gold">{occasion.badge}</Badge>
-          <h1 className="mt-4 font-display text-3xl font-semibold text-champagne-50 sm:text-4xl">
+          <h1 className="mt-4 font-display text-3xl text-champagne-50 sm:text-4xl">
             {occasion.title}
           </h1>
           <p className="mt-3 leading-relaxed text-champagne-100/85">{occasion.subtitle}</p>
           <Link href="/kviz" className={buttonClasses("gold", "lg", "mt-6")}>
-            Segítünk választani – 2 perces kvíz
+            Termékkereső indítása
           </Link>
         </div>
       </header>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <section className="mt-12">
-          <h2 className="mb-5 font-display text-2xl font-semibold text-plum-950">
+          <h2 className="mb-5 font-display text-2xl text-noir-900">
             Kész ajándékdobozok
           </h2>
           <ProductGrid products={giftBoxes} />
         </section>
         <section className="mt-12">
-          <h2 className="mb-5 font-display text-2xl font-semibold text-plum-950">
+          <h2 className="mb-5 font-display text-2xl text-noir-900">
             Közös élmények pároknak
           </h2>
           <ProductGrid products={couples} />
         </section>
         <section className="mt-12 pb-4">
-          <h2 className="mb-5 font-display text-2xl font-semibold text-plum-950">
+          <h2 className="mb-5 font-display text-2xl text-noir-900">
             Prémium meglepetések
           </h2>
           <ProductGrid products={premium} />

@@ -1,20 +1,21 @@
 import { cn } from "@/lib/utils";
 import { categoryMap } from "@/lib/data/categories";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import type { Product } from "@/types/product";
 
 /**
  * Development placeholder art. Real deployments put URLs into
- * `product.imageUrls`; until then we render a deterministic, elegant
- * gradient tile derived from the product's category and slug.
+ * `product.imageUrls`; until then we render a calm, warm tile with the
+ * category's line icon – deterministic per product, no candy gradients.
  */
 
-const gradientPool = [
-  "from-plum-200 via-rose-100 to-champagne-100",
-  "from-rose-200 via-champagne-100 to-plum-100",
-  "from-champagne-200 via-rose-100 to-plum-200",
-  "from-plum-300 via-plum-100 to-rose-100",
-  "from-burgundy-200 via-rose-100 to-champagne-100",
-  "from-gold-200 via-champagne-100 to-rose-100",
+const tones = [
+  "bg-champagne-100",
+  "bg-champagne-200/70",
+  "bg-noir-100",
+  "bg-rose-100",
+  "bg-plum-100/70",
+  "bg-champagne-50",
 ];
 
 function hash(text: string): number {
@@ -26,32 +27,30 @@ function hash(text: string): number {
 export function ProductImage({
   product,
   className,
-  iconClassName,
+  iconSize = 40,
 }: {
   product: Product;
   className?: string;
-  iconClassName?: string;
+  iconSize?: number;
 }) {
   const category = categoryMap.get(product.category);
-  const gradient = gradientPool[hash(product.slug) % gradientPool.length];
+  const tone = tones[hash(product.slug) % tones.length];
 
   return (
     <div
       role="img"
-      aria-label={`${product.name} termékfotó helyőrző`}
-      className={cn(
-        "relative flex items-center justify-center overflow-hidden bg-gradient-to-br",
-        gradient,
-        className,
-      )}
+      aria-label={`${product.name} – termékfotó helyőrző`}
+      className={cn("relative flex items-center justify-center overflow-hidden", tone, className)}
     >
-      {/* soft decorative blobs */}
-      <div className="absolute -top-8 -right-8 h-32 w-32 rounded-full bg-white/30 blur-2xl" />
-      <div className="absolute -bottom-10 -left-6 h-36 w-36 rounded-full bg-plum-300/20 blur-2xl" />
-      <span className={cn("select-none text-5xl opacity-60 drop-shadow-sm", iconClassName)}>
-        {category?.icon ?? "✨"}
-      </span>
-      <span className="absolute bottom-2 right-3 text-[10px] font-medium uppercase tracking-widest text-plum-800/50">
+      {/* hairline framing for a retail, catalogue feel */}
+      <div className="absolute inset-3 rounded-[inherit] border border-noir-900/5" />
+      <Icon
+        name={(category?.icon as IconName) ?? "spark"}
+        size={iconSize}
+        strokeWidth={1.25}
+        className="text-noir-500/70"
+      />
+      <span className="absolute bottom-3 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-noir-500/60">
         {product.brand}
       </span>
     </div>

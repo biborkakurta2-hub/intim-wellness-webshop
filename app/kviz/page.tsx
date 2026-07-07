@@ -11,10 +11,10 @@ export default function QuizPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <header className="mb-10 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-plum-500">
+        <p className="eyebrow text-noir-400">
           Termékajánló
         </p>
-        <h1 className="mt-3 font-display text-3xl font-semibold text-plum-950 sm:text-4xl">
+        <h1 className="mt-3 font-display text-3xl text-noir-900 sm:text-4xl">
           Segítünk megtalálni, ami hozzád illik
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-noir-500">

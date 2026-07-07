@@ -6,6 +6,7 @@ import type { QuizAnswers } from "@/types/quiz";
 import { quizSteps } from "@/lib/recommendation/quiz";
 import { buildRecommendation } from "@/lib/recommendation/engine";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/Icon";
 import { QuizStep } from "./QuizStep";
 import { RecommendationResultView } from "./RecommendationResult";
 
@@ -102,10 +103,10 @@ export function RecommendationQuiz() {
           aria-valuenow={Math.round(progress)}
           aria-valuemin={0}
           aria-valuemax={100}
-          className="mt-2 h-2 overflow-hidden rounded-full bg-plum-100"
+          className="mt-2 h-1.5 overflow-hidden rounded-full bg-noir-900/10"
         >
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-plum-600 to-rose-400"
+            className="h-full rounded-full bg-noir-900"
             animate={{ width: `${Math.max(progress, 4)}%` }}
             transition={{ duration: 0.4, ease: "easeOut" }}
           />
@@ -122,11 +123,12 @@ export function RecommendationQuiz() {
           onClick={() => setStepIndex((index) => Math.max(0, index - 1))}
           disabled={stepIndex === 0}
         >
-          ← Vissza
+          <Icon name="arrow-left" size={16} />
+          Vissza
         </Button>
         {isLast ? (
-          <Button size="lg" variant="gold" onClick={finish} disabled={!canContinue}>
-            ✨ Mutasd az ajánlásomat
+          <Button size="lg" onClick={finish} disabled={!canContinue}>
+            Ajánlás megjelenítése
           </Button>
         ) : (
           <Button
@@ -134,14 +136,16 @@ export function RecommendationQuiz() {
             onClick={() => setStepIndex((index) => index + 1)}
             disabled={!canContinue}
           >
-            Tovább →
+            Tovább
+            <Icon name="arrow-right" size={16} />
           </Button>
         )}
       </div>
 
-      <p className="mt-8 text-center text-xs text-noir-400">
-        🔒 A válaszaid csak az ajánlás elkészítéséhez használjuk – nem kérünk
-        személyes adatot, és nem osztjuk meg senkivel.
+      <p className="mx-auto mt-8 flex max-w-md items-center justify-center gap-1.5 text-center text-xs text-noir-400">
+        <Icon name="lock" size={13} />
+        A válaszaidat csak az ajánlás elkészítéséhez használjuk – nem kérünk
+        személyes adatot.
       </p>
     </div>
   );

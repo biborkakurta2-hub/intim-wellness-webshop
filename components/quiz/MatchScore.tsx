@@ -15,7 +15,7 @@ export function MatchScore({ score, size = 72 }: { score: number; size?: number 
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#f4e8f3"
+          stroke="#e9e0d2"
           strokeWidth={6}
         />
         <motion.circle
@@ -34,8 +34,8 @@ export function MatchScore({ score, size = 72 }: { score: number; size?: number 
         />
         <defs>
           <linearGradient id="matchGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#9a5391" />
-            <stop offset="100%" stopColor="#d2a768" />
+            <stop offset="0%" stopColor="#7f5772" />
+            <stop offset="100%" stopColor="#c0a366" />
           </linearGradient>
         </defs>
       </svg>
@@ -45,7 +45,7 @@ export function MatchScore({ score, size = 72 }: { score: number; size?: number 
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5 }}
-          className="block text-sm font-bold text-plum-900"
+          className="block text-sm font-semibold text-noir-900"
         >
           {score}%
         </motion.span>

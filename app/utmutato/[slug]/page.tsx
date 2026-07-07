@@ -51,7 +51,7 @@ export default async function BlogPostPage({
         {post.sections.map((section, index) => (
           <section key={index}>
             {section.heading && (
-              <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+              <h2 className="mb-2 font-display text-xl text-noir-900">
                 {section.heading}
               </h2>
             )}
@@ -60,8 +60,8 @@ export default async function BlogPostPage({
         ))}
       </div>
 
-      <div className="mt-12 rounded-4xl bg-plum-50 p-8 text-center">
-        <h2 className="font-display text-xl font-semibold text-plum-950">
+      <div className="mt-12 rounded-2xl border border-noir-900/8 bg-champagne-100/50 p-8 text-center">
+        <h2 className="font-display text-xl text-noir-900">
           Készen állsz a következő lépésre?
         </h2>
         <p className="mt-2 text-sm text-noir-600">
@@ -74,7 +74,7 @@ export default async function BlogPostPage({
 
       {related.length > 0 && (
         <section className="mt-12">
-          <h2 className="mb-4 font-display text-xl font-semibold text-plum-950">
+          <h2 className="mb-4 font-display text-xl text-noir-900">
             Olvasd el ezt is
           </h2>
           <ul className="space-y-3">
@@ -82,7 +82,7 @@ export default async function BlogPostPage({
               <li key={item.slug}>
                 <Link
                   href={`/utmutato/${item.slug}`}
-                  className="block rounded-2xl bg-white/80 px-5 py-4 shadow-soft ring-1 ring-plum-100/60 transition-colors hover:bg-plum-50"
+                  className="block rounded-xl border border-noir-900/8 bg-champagne-50 px-5 py-4 transition-colors hover:bg-champagne-100"
                 >
                   <span className="font-medium text-noir-900">{item.title}</span>
                   <span className="mt-0.5 block text-xs text-noir-500">

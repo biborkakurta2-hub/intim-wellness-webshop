@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="font-display text-3xl font-semibold text-plum-950">
+      <h1 className="font-display text-3xl text-noir-900">
         Adatkezelési tájékoztató
       </h1>
       <p className="mt-2 text-sm text-noir-400">
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-noir-700">
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             1. Az adatkezelő
           </h2>
           <p>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             2. Milyen adatokat kezelünk és miért?
           </h2>
           <ul className="list-disc space-y-1.5 pl-5">
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
         </section>
 
         <section id="cookie" className="scroll-mt-24">
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             3. Sütik (cookie-k)
           </h2>
           <ul className="list-disc space-y-1.5 pl-5">
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             4. Adatmegőrzés és címzettek
           </h2>
           <p>
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             5. Jogaid
           </h2>
           <p>
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-plum-900">
+          <h2 className="mb-2 font-display text-xl text-noir-900">
             6. 18+ tartalom
           </h2>
           <p>

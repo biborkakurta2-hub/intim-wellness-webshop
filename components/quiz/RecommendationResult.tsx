@@ -12,6 +12,7 @@ import { formatPrice } from "@/lib/config";
 import { useCart } from "@/lib/cart/store";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { RecommendedProductCard } from "./RecommendedProductCard";
 
 interface ResultItem {
@@ -102,23 +103,23 @@ export function RecommendationResultView({
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
       {/* Profile summary */}
-      <div className="relative rounded-4xl bg-gradient-to-br from-plum-900 via-plum-800 to-burgundy-900 p-8 text-center sm:p-10">
-        <Sparkles />
-        <Badge variant="gold" className="mb-3">✨ Elkészült a személyes ajánlásod</Badge>
-        <h2 className="font-display text-2xl font-semibold text-champagne-50 sm:text-3xl">
-          A te profilod
+      <div className="grain relative overflow-hidden rounded-3xl bg-noir-950 p-8 text-center sm:p-12">
+        <p className="eyebrow text-champagne-300">A te profilod</p>
+        <h2 className="mt-4 font-display text-2xl text-champagne-50 sm:text-3xl">
+          Összeállítottuk a személyes ajánlásodat
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-champagne-100/85">
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-champagne-100/75">
           {result.profileSummary}
         </p>
         {category && (
-          <p className="mt-4 text-sm text-champagne-200/80">
-            Ajánlott kategóriád:{" "}
+          <p className="mt-5 inline-flex items-center gap-2 text-sm text-champagne-100/80">
+            <span className="text-champagne-100/50">Ajánlott kategória:</span>
             <Link
               href={`/kategoriak/${category.slug}`}
-              className="font-semibold text-gold-300 underline-offset-2 hover:underline"
+              className="inline-flex items-center gap-1.5 font-medium text-gold-300 underline-offset-2 hover:underline"
             >
-              {category.icon} {category.name}
+              <Icon name={category.icon as IconName} size={16} />
+              {category.name}
             </Link>
           </p>
         )}
@@ -126,7 +127,7 @@ export function RecommendationResultView({
 
       {/* Top recommendations */}
       <section className="mt-10">
-        <h2 className="font-display text-2xl font-semibold text-plum-950">
+        <h2 className="font-display text-2xl text-noir-900">
           A legjobb egyezéseid
         </h2>
         <p className="mt-1 text-sm text-noir-500">
@@ -157,10 +158,10 @@ export function RecommendationResultView({
       {starterItem && (
         <section className="mt-10">
           <div className="flex items-center gap-3">
-            <h2 className="font-display text-2xl font-semibold text-plum-950">
+            <h2 className="font-display text-2xl text-noir-900">
               Ajánlott kezdőszett
             </h2>
-            <Badge variant="success">🌱 Minden egyben</Badge>
+            <Badge variant="success">Minden egyben</Badge>
           </div>
           <div className="mt-5">
             {(() => {
@@ -183,7 +184,7 @@ export function RecommendationResultView({
       {/* Add-ons */}
       {addOnItems.length > 0 && (
         <section className="mt-10">
-          <h2 className="font-display text-2xl font-semibold text-plum-950">
+          <h2 className="font-display text-2xl text-noir-900">
             Hasznos kiegészítők
           </h2>
           <p className="mt-1 text-sm text-noir-500">
@@ -209,15 +210,15 @@ export function RecommendationResultView({
       )}
 
       {/* Sticky summary */}
-      <div className="glass sticky bottom-4 z-50 mt-10 rounded-3xl p-5 shadow-glow">
+      <div className="panel sticky bottom-4 z-50 mt-10 rounded-2xl p-5 shadow-glow">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm text-noir-600">
-              <span className="font-semibold text-plum-900">{selectedProducts.length}</span>{" "}
+            <p className="flex flex-wrap items-center gap-2 text-sm text-noir-600">
+              <span className="font-medium text-noir-900">{selectedProducts.length}</span>
               kiválasztott termék
               {totals.discountPercent > 0 && (
-                <Badge variant="gold" className="ml-2">
-                  −{totals.discountPercent}% {isFullBundle && "· teljes csomag bónusz"}
+                <Badge variant="gold">
+                  −{totals.discountPercent}%{isFullBundle && " · teljes csomag"}
                 </Badge>
               )}
             </p>
@@ -227,57 +228,34 @@ export function RecommendationResultView({
                   {formatPrice(totals.subtotal)}
                 </span>
               )}
-              <span className="text-2xl font-semibold text-plum-950">
+              <span className="font-display text-2xl text-noir-900">
                 {formatPrice(totals.total)}
               </span>
             </p>
             {totals.nextTier && selectedProducts.length > 0 && !isFullBundle && (
               <p className="mt-0.5 text-xs text-noir-500">
-                +{totals.nextTier.itemsNeeded} termék és már −{totals.nextTier.percent}% jár
+                +{totals.nextTier.itemsNeeded} termék és −{totals.nextTier.percent}% jár
               </p>
             )}
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="ghost" onClick={onRestart}>
-              ↺ Újrakezdem
+              <Icon name="refresh" size={16} />
+              Újrakezdem
             </Button>
             {addedToCart ? (
               <Link href="/penztar" className={buttonClasses("gold", "lg")}>
-                ✓ Kosárban – tovább a pénztárhoz
+                <Icon name="check" size={16} />
+                Tovább a pénztárhoz
               </Link>
             ) : (
               <Button size="lg" onClick={addAllToCart} disabled={selectedProducts.length === 0}>
-                Mindet a kosárba
+                Kijelöltek a kosárba
               </Button>
             )}
           </div>
         </div>
       </div>
     </motion.div>
-  );
-}
-
-/** Soft celebratory sparkles when the result appears. */
-function Sparkles() {
-  const sparkles = Array.from({ length: 14 }, (_, index) => ({
-    left: `${(index * 41) % 100}%`,
-    delay: index * 0.12,
-    size: 8 + ((index * 13) % 10),
-  }));
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-4xl">
-      {sparkles.map((sparkle, index) => (
-        <motion.span
-          key={index}
-          initial={{ opacity: 0, y: 30, scale: 0 }}
-          animate={{ opacity: [0, 1, 0], y: -80, scale: [0, 1, 0.6] }}
-          transition={{ duration: 2.2, delay: sparkle.delay, ease: "easeOut" }}
-          className="absolute bottom-0 text-gold-300"
-          style={{ left: sparkle.left, fontSize: sparkle.size }}
-        >
-          ✦
-        </motion.span>
-      ))}
-    </div>
   );
 }

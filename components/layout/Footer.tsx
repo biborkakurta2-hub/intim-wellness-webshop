@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { shopConfig } from "@/lib/config";
 import { NewsletterForm } from "./NewsletterForm";
+import { Icon } from "@/components/ui/Icon";
 
 const columns = [
   {
@@ -88,10 +89,14 @@ export function Footer() {
             © {new Date().getFullYear()} {shopConfig.name} · Kizárólag 18 éven
             felülieknek · Minden jog fenntartva
           </p>
-          <div className="flex items-center gap-3">
-            <span className="rounded-full border border-white/15 px-3 py-1">🔞 18+</span>
-            <span className="rounded-full border border-white/15 px-3 py-1">📦 Diszkrét csomag</span>
-            <span className="rounded-full border border-white/15 px-3 py-1">🔒 Biztonságos fizetés</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full border border-champagne-50/15 px-3 py-1">18+</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne-50/15 px-3 py-1">
+              <Icon name="package" size={13} /> Diszkrét csomagolás
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne-50/15 px-3 py-1">
+              <Icon name="lock" size={13} /> Biztonságos fizetés
+            </span>
           </div>
         </div>
       </div>

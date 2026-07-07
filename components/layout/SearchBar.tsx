@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { getVisibleProducts } from "@/lib/data/products";
 import { formatPrice } from "@/lib/config";
+import { Icon } from "@/components/ui/Icon";
 
 /** Lightweight client-side search across name, brand and category. */
 export function SearchBar({ onNavigate }: { onNavigate?: () => void }) {
@@ -42,11 +43,13 @@ export function SearchBar({ onNavigate }: { onNavigate?: () => void }) {
         onFocus={() => setFocused(true)}
         placeholder="Keresés a termékek között…"
         aria-label="Termékkeresés"
-        className="w-full rounded-full border border-plum-200/70 bg-white/70 py-2 pl-9 pr-4 text-sm text-noir-900 placeholder:text-noir-400 backdrop-blur focus:border-plum-400 focus:outline-none focus:ring-2 focus:ring-plum-200"
+        className="w-full rounded-full border border-noir-200 bg-champagne-50 py-2 pl-9 pr-4 text-sm text-noir-900 placeholder:text-noir-400 focus:border-noir-400 focus:outline-none focus:ring-2 focus:ring-noir-900/10"
       />
-      <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-plum-400">
-        🔍
-      </span>
+      <Icon
+        name="search"
+        size={16}
+        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-noir-400"
+      />
 
       <AnimatePresence>
         {focused && results.length > 0 && (
@@ -54,7 +57,7 @@ export function SearchBar({ onNavigate }: { onNavigate?: () => void }) {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
-            className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl bg-white shadow-glow ring-1 ring-plum-100"
+            className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl bg-champagne-50 shadow-glow ring-1 ring-noir-900/10"
           >
             {results.map((product) => (
               <li key={product.slug}>

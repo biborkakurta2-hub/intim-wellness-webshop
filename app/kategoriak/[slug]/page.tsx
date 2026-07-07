@@ -8,6 +8,7 @@ import { isCategoryDisabled } from "@/lib/config";
 import { ProductGrid } from "@/components/shop/ProductGrid";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
+import { Icon, type IconName } from "@/components/ui/Icon";
 
 /**
  * Category landing pages. Besides real categories this route also serves
@@ -16,15 +17,15 @@ import { buttonClasses } from "@/components/ui/button";
 
 const audiencePages: Record<
   string,
-  { name: string; intro: string; filter: (product: Product) => boolean; gradient: string; icon: string; education: { title: string; body: string } }
+  { name: string; intro: string; filter: (product: Product) => boolean; gradient: string; icon: IconName; education: { title: string; body: string } }
 > = {
   noknek: {
     name: "Nőknek",
     intro:
-      "Gondosan válogatott kollekció nőknek: halk vibrátorok, elegáns fehérneműk, ápoló síkosítók – minden, ami az önismerethez és a kényeztetéshez kell.",
+      "Gondosan válogatott kollekció nőknek: halk vibrátorok, letisztult fehérneműk, ápoló síkosítók – minden, ami az önismerethez és a törődéshez kell.",
     filter: (product) => product.audience === "women" || product.audience === "unisex",
-    gradient: "from-rose-400 via-plum-400 to-champagne-200",
-    icon: "🌸",
+    gradient: "from-plum-900 via-noir-900 to-noir-800",
+    icon: "female",
     education: {
       title: "Első vásárlás? Semmi gond.",
       body: "A kezdőbarát címkével jelölt termékeink kifejezetten az első felfedezéshez készültek. Ha bizonytalan vagy, a 2 perces ajánló kvízünk személyre szabott választ ad.",
@@ -109,8 +110,10 @@ export default async function CategoryPage({
             <span aria-hidden> / </span>
             <span className="text-champagne-50">{meta.name}</span>
           </nav>
-          <span aria-hidden className="text-3xl">{meta.icon}</span>
-          <h1 className="mt-2 font-display text-3xl font-semibold text-champagne-50 sm:text-4xl">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-champagne-50/20 text-gold-300">
+            <Icon name={meta.icon} size={24} />
+          </span>
+          <h1 className="mt-4 font-display text-3xl text-champagne-50 sm:text-4xl">
             {meta.name}
           </h1>
           <p className="mt-3 max-w-2xl leading-relaxed text-champagne-100/85">{meta.intro}</p>
@@ -121,7 +124,7 @@ export default async function CategoryPage({
         {bestsellers.length > 0 && (
           <section className="mt-12">
             <div className="mb-5 flex items-center gap-3">
-              <h2 className="font-display text-2xl font-semibold text-plum-950">Bestsellerek</h2>
+              <h2 className="font-display text-2xl text-noir-900">Bestsellerek</h2>
               <Badge variant="gold">Vásárlói kedvencek</Badge>
             </div>
             <ProductGrid products={bestsellers} />
@@ -131,10 +134,10 @@ export default async function CategoryPage({
         {beginnerFriendly.length > 0 && (
           <section className="mt-12">
             <div className="mb-5 flex items-center gap-3">
-              <h2 className="font-display text-2xl font-semibold text-plum-950">
+              <h2 className="font-display text-2xl text-noir-900">
                 Kezdőbarát választások
               </h2>
-              <Badge variant="success">🌱 Biztonságos első lépés</Badge>
+              <Badge variant="outline">Biztonságos első lépés</Badge>
             </div>
             <ProductGrid products={beginnerFriendly} />
           </section>
@@ -143,20 +146,19 @@ export default async function CategoryPage({
         {premiumPicks.length > 0 && (
           <section className="mt-12">
             <div className="mb-5 flex items-center gap-3">
-              <h2 className="font-display text-2xl font-semibold text-plum-950">
+              <h2 className="font-display text-2xl text-noir-900">
                 Prémium válogatás
               </h2>
-              <Badge variant="gold">💎 Prémium ajánlat</Badge>
+              <Badge variant="gold">Prémium</Badge>
             </div>
             <ProductGrid products={premiumPicks} />
           </section>
         )}
 
         {/* Educational block */}
-        <section className="mt-12 rounded-4xl bg-plum-50/80 p-8 sm:p-10">
+        <section className="mt-12 rounded-2xl border border-noir-900/8 bg-champagne-100/50 p-8 sm:p-10">
           <div className="mx-auto max-w-3xl text-center">
-            <span aria-hidden className="text-2xl">📖</span>
-            <h2 className="mt-2 font-display text-2xl font-semibold text-plum-950">
+            <h2 className="mt-2 font-display text-2xl text-noir-900">
               {meta.education.title}
             </h2>
             <p className="mt-3 leading-relaxed text-noir-600">{meta.education.body}</p>
@@ -174,7 +176,7 @@ export default async function CategoryPage({
         {/* Full listing */}
         <section className="mt-12 pb-4">
           <div className="mb-5 flex items-end justify-between">
-            <h2 className="font-display text-2xl font-semibold text-plum-950">
+            <h2 className="font-display text-2xl text-noir-900">
               Minden termék ebben a kategóriában
             </h2>
             {category && (

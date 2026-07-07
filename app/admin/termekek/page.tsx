@@ -31,24 +31,24 @@ export default function AdminProductsPage() {
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Keresés név vagy márka szerint…"
           aria-label="Termékkeresés az adminban"
-          className="w-full max-w-xs rounded-full border border-plum-200 bg-white px-4 py-2 text-sm"
+          className="w-full max-w-xs rounded-full border border-noir-200 bg-champagne-50 px-4 py-2 text-sm"
         />
         <Button onClick={() => setShowForm((value) => !value)}>+ Új termék</Button>
       </div>
 
       {showForm && (
-        <div className="rounded-3xl bg-white/80 p-6 shadow-soft ring-1 ring-plum-100/60">
-          <h2 className="mb-4 font-display text-lg font-semibold text-plum-950">
+        <div className="rounded-2xl border border-noir-900/8 bg-champagne-50 p-6">
+          <h2 className="mb-4 font-display text-lg text-noir-900">
             Új termék hozzáadása
           </h2>
           <AdminProductForm onClose={() => setShowForm(false)} />
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-3xl bg-white/80 shadow-soft ring-1 ring-plum-100/60">
+      <div className="overflow-x-auto rounded-2xl border border-noir-900/8 bg-champagne-50">
         <table className="w-full min-w-[720px] text-sm">
           <thead>
-            <tr className="border-b border-plum-100 text-left text-xs uppercase tracking-wider text-noir-500">
+            <tr className="border-b border-noir-900/10 text-left text-xs uppercase tracking-wider text-noir-500">
               <th className="px-5 py-3">Termék</th>
               <th className="px-5 py-3">Kategória</th>
               <th className="px-5 py-3">Ár</th>
