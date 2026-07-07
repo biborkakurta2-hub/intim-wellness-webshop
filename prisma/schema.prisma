@@ -1,0 +1,173 @@
+// Prisma schema for the Velvet intim wellness webshop.
+//
+// The demo storefront runs off typed seed data in `lib/data`, but this schema
+// is the production-ready data model: point DATABASE_URL at PostgreSQL or
+// Supabase, run `prisma migrate dev`, then `prisma db seed`.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// The connection URL lives in prisma.config.ts (DATABASE_URL env var).
+datasource db {
+  provider = "postgresql"
+}
+
+enum Audience {
+  WOMEN
+  MEN
+  COUPLES
+  UNISEX
+}
+
+enum ExperienceLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum PowerType {
+  RECHARGEABLE
+  BATTERY
+  MANUAL
+  NONE
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model Brand {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  name     String
+  tagline  String?
+  products Product[]
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  tagline     String?
+  intro       String?
+  /// Sensitive categories (e.g. aroma/party products) stay disabled until an
+  /// admin confirms legal compliance for Hungary and the EU.
+  isSensitive Boolean   @default(false)
+  isEnabled   Boolean   @default(true)
+  products    Product[]
+}
+
+model Product {
+  id                   String          @id @default(cuid())
+  slug                 String          @unique
+  name                 String
+  description          String
+  shortDescription     String
+  price                Int // HUF
+  compareAtPrice       Int?
+  brand                Brand           @relation(fields: [brandId], references: [id])
+  brandId              String
+  category             Category        @relation(fields: [categoryId], references: [id])
+  categoryId           String
+  audience             Audience        @default(UNISEX)
+  experienceLevel      ExperienceLevel @default(BEGINNER)
+  material             String
+  bodySafe             Boolean         @default(true)
+  waterproof           Boolean         @default(false)
+  rechargeable         Boolean         @default(false)
+  quiet                Boolean         @default(false)
+  appControlled        Boolean         @default(false)
+  beginnerFriendly     Boolean         @default(false)
+  premium              Boolean         @default(false)
+  luxury               Boolean         @default(false)
+  discreet             Boolean         @default(true)
+  lubricantCompatible  String[] // water-based | silicone-based | hybrid | oil-based
+  lubricantType        String?
+  vegan                Boolean         @default(false)
+  fragranceFree        Boolean         @default(false)
+  size                 String
+  color                String
+  powerType            PowerType       @default(NONE)
+  includedItems        String[]
+  cleaningInstructions String
+  safetyNotes          String
+  imageUrls            String[]
+  stock                Int             @default(0)
+  rating               Float           @default(0)
+  reviewCount          Int             @default(0)
+  popularityScore      Int             @default(50)
+  valueScore           Int             @default(50)
+  isBestseller         Boolean         @default(false)
+  isNew                Boolean         @default(false)
+  isRecommended        Boolean         @default(false)
+  isSensitiveCategory  Boolean         @default(false)
+  isEnabled            Boolean         @default(true)
+  pairsWellWith        String[] // product slugs
+  orderItems           OrderItem[]
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  @@index([categoryId])
+  @@index([isBestseller])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  status          OrderStatus @default(PENDING)
+  email           String
+  phone           String?
+  shippingName    String
+  shippingAddress String
+  billingName     String?
+  billingAddress  String?
+  shippingMethod  String
+  /// Discreet packaging is the default and cannot be disabled.
+  discreet        Boolean     @default(true)
+  subtotal        Int
+  discountAmount  Int         @default(0)
+  couponCode      String?
+  shippingFee     Int         @default(0)
+  total           Int
+  items           OrderItem[]
+  createdAt       DateTime    @default(now())
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+  quantity  Int
+  unitPrice Int
+}
+
+/// Stored quiz submissions power the admin analytics screens
+/// (most recommended products, quiz→cart conversion).
+model QuizResult {
+  id             String   @id @default(cuid())
+  answers        Json
+  recommended    String[] // product slugs
+  addedToCart    Boolean  @default(false)
+  convertedOrder String?
+  createdAt      DateTime @default(now())
+}
+
+model NewsletterLead {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  source    String? // popup | quiz | footer
+  createdAt DateTime @default(now())
+}
+
+/// Admin-configurable settings (bundle tiers, free shipping threshold,
+/// sensitive category toggles, homepage banners) as key/value JSON.
+model StoreSetting {
+  key   String @id
+  value Json
+}

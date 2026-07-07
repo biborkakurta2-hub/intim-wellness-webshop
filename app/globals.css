@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/*
+ * Velvet – premium intim wellness theme.
+ * Palette: deep plum, noir, warm nude, champagne beige, dusty rose,
+ * burgundy, soft pink, cream, rose-gold accents.
+ */
+@theme {
+  /* Plum */
+  --color-plum-50: #faf5fa;
+  --color-plum-100: #f4e8f3;
+  --color-plum-200: #e8cfe6;
+  --color-plum-300: #d3a6cf;
+  --color-plum-400: #b877b1;
+  --color-plum-500: #9a5391;
+  --color-plum-600: #7e3d75;
+  --color-plum-700: #67315f;
+  --color-plum-800: #562a4f;
+  --color-plum-900: #492645;
+  --color-plum-950: #2b1128;
+
+  /* Dusty rose / soft pink */
+  --color-rose-50: #fdf6f6;
+  --color-rose-100: #fbeaea;
+  --color-rose-200: #f6d5d6;
+  --color-rose-300: #efb4b7;
+  --color-rose-400: #e18a90;
+  --color-rose-500: #cf6470;
+  --color-rose-600: #b94858;
+  --color-rose-700: #9b3747;
+  --color-rose-800: #823041;
+  --color-rose-900: #702c3c;
+  --color-rose-950: #3e141d;
+
+  /* Champagne / warm nude / cream */
+  --color-champagne-50: #fdfaf5;
+  --color-champagne-100: #faf2e6;
+  --color-champagne-200: #f3e2c8;
+  --color-champagne-300: #eacda2;
+  --color-champagne-400: #ddb076;
+  --color-champagne-500: #d29a57;
+  --color-champagne-600: #c48344;
+  --color-champagne-700: #a3683a;
+  --color-champagne-800: #835435;
+  --color-champagne-900: #6a462e;
+  --color-champagne-950: #392316;
+
+  /* Burgundy */
+  --color-burgundy-50: #fcf4f4;
+  --color-burgundy-100: #fae9ea;
+  --color-burgundy-200: #f4d7d9;
+  --color-burgundy-300: #ebb5b9;
+  --color-burgundy-400: #de8a92;
+  --color-burgundy-500: #cd606d;
+  --color-burgundy-600: #b64256;
+  --color-burgundy-700: #983246;
+  --color-burgundy-800: #802d40;
+  --color-burgundy-900: #6e293b;
+  --color-burgundy-950: #45121e;
+
+  /* Noir – warm blacks */
+  --color-noir-50: #f7f5f6;
+  --color-noir-100: #efeaed;
+  --color-noir-200: #ddd3d9;
+  --color-noir-300: #c2b1bb;
+  --color-noir-400: #a28998;
+  --color-noir-500: #886d7d;
+  --color-noir-600: #705866;
+  --color-noir-700: #5c4854;
+  --color-noir-800: #4e3e48;
+  --color-noir-900: #372b33;
+  --color-noir-950: #211820;
+
+  /* Gold / rose-gold accents */
+  --color-gold-50: #fbf8f1;
+  --color-gold-100: #f6efde;
+  --color-gold-200: #ecdcbc;
+  --color-gold-300: #dfc391;
+  --color-gold-400: #d2a768;
+  --color-gold-500: #c8934f;
+  --color-gold-600: #ba7f43;
+  --color-gold-700: #9b663a;
+  --color-gold-800: #7d5335;
+  --color-gold-900: #66452e;
+  --color-gold-950: #372216;
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+
+  --radius-4xl: 2rem;
+
+  --shadow-soft: 0 4px 24px -6px rgb(43 17 40 / 0.12);
+  --shadow-glow: 0 8px 40px -8px rgb(154 83 145 / 0.35);
+
+  --animate-gradient-slow: gradient-shift 14s ease infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes gradient-shift {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+}
+
+:root {
+  --background: #fdfaf5;
+  --foreground: #2b1128;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #e8cfe6;
+  color: #2b1128;
+}
+
+/* Glassmorphism helper used across cards and the sticky header. */
+.glass {
+  background: rgb(255 255 255 / 0.65);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / 0.55);
+}
+
+.glass-dark {
+  background: rgb(43 17 40 / 0.55);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+/* Animated hero gradient */
+.hero-gradient {
+  background: linear-gradient(
+    120deg,
+    #2b1128 0%,
+    #562a4f 28%,
+    #9a5391 52%,
+    #cf6470 74%,
+    #eacda2 100%
+  );
+  background-size: 220% 220%;
+  animation: gradient-shift 14s ease infinite;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #d3a6cf, #efb4b7, #dfc391);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Thin elegant scrollbar for drawers */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d3a6cf transparent;
+}
