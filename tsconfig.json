@@ -30,5 +30,8 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  // prisma/ and prisma.config.ts are excluded from the Next.js build:
+  // the demo storefront runs on static seed data (lib/data) and the Prisma
+  // types only exist after `npx prisma generate` (see prisma/seed.ts).
+  "exclude": ["node_modules", "prisma", "prisma.config.ts"]
 }

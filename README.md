@@ -15,14 +15,26 @@ npm run dev        # http://localhost:3000
 npm run build      # produkciós build
 ```
 
-A demó adatbázis nélkül fut: a katalógus a `lib/data` típusos seed adataiból
-jön. Éles adatbázishoz (PostgreSQL/Supabase):
+## Deploy (Vercel)
+
+A demó **adatbázis és környezeti változók nélkül** fut és deployolható: a
+katalógus a `lib/data` típusos seed adataiból jön, a `prisma/` mappa pedig ki
+van zárva a Next.js buildből (`tsconfig.json` → `exclude`). Nincs szükség
+`DATABASE_URL`, Supabase vagy Stripe kulcsra a demóhoz.
+
+Éles adatbázis bekötésekor (PostgreSQL/Supabase):
 
 ```bash
+# Vercelen is ezt az egy változót kell majd felvenni:
 export DATABASE_URL=postgresql://...
+
+npx prisma generate    # legenerálja a klienst (@prisma/client)
 npx prisma migrate dev
-npx prisma db seed   # a lib/data tartalmát tölti be
+npx prisma db seed     # a lib/data tartalmát tölti be
 ```
+
+Később, fizetésekhez: `STRIPE_SECRET_KEY` / `STRIPE_PUBLISHABLE_KEY` (vagy a
+Barion/SimplePay megfelelői) – a demó pénztár ezek nélkül, placeholderrel fut.
 
 ## Fő funkciók
 

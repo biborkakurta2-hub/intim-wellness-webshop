@@ -1,6 +1,14 @@
 /**
  * Database seed script. Mirrors the typed seed data in `lib/data` into
- * PostgreSQL. Run with `npx prisma db seed` once DATABASE_URL is configured.
+ * PostgreSQL. This file is intentionally excluded from the Next.js build
+ * (see tsconfig.json) – the demo storefront runs on static data and the
+ * `@prisma/client` types below only exist after `npx prisma generate`.
+ *
+ * To use a real database:
+ *   1. export DATABASE_URL=postgresql://...   (PostgreSQL or Supabase)
+ *   2. npx prisma generate
+ *   3. npx prisma migrate dev
+ *   4. npx prisma db seed
  *
  * Real products can later be imported the same way (manual entry or CSV →
  * map rows to the ProductInput shape used here).
