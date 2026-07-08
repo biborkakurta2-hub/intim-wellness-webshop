@@ -23,7 +23,7 @@ export function TrustBadge({
   return (
     <div
       className={cn(
-        "flex items-start gap-3 rounded-xl border border-noir-900/8 bg-champagne-50 px-4 py-3.5",
+        "flex items-start gap-3 rounded-xl border border-noir-900/8 bg-champagne-50 px-4 py-3.5 shadow-soft",
         className,
       )}
     >

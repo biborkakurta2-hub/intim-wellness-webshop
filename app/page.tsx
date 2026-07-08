@@ -41,8 +41,12 @@ export default function HomePage() {
     <>
       <HeroSection />
 
-      {/* Trust badges */}
-      <section aria-label="Miért vásárolj nálunk" className="mx-auto -mt-10 max-w-7xl px-4 sm:px-6">
+      {/* Trust badges — float above the hero (relative + z-index so the
+          positioned hero doesn't paint over the overlapping card tops). */}
+      <section
+        aria-label="Miért vásárolj nálunk"
+        className="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:px-6"
+      >
         <TrustBadgeRow />
       </section>
 
