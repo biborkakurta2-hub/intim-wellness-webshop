@@ -43,6 +43,7 @@ export function ProductDetail({ product }: { product: Product }) {
   const addProduct = useCart((state) => state.addProduct);
   const [activeImage, setActiveImage] = useState(0);
   const [wishlisted, setWishlisted] = useState(false);
+  const hasImages = product.imageUrls.length > 0;
 
   const specs: { label: string; value: string }[] = [
     { label: "Méret", value: product.size },
@@ -83,12 +84,13 @@ export function ProductDetail({ product }: { product: Product }) {
         >
           <ProductImage
             product={product}
+            index={activeImage}
             className="aspect-square w-full rounded-2xl"
             iconSize={72}
           />
         </motion.div>
         <div className="mt-3 flex gap-3">
-          {[0, 1, 2, 3].map((index) => (
+          {(hasImages ? product.imageUrls.map((_, i) => i) : [0, 1, 2, 3]).map((index) => (
             <button
               key={index}
               type="button"
@@ -98,13 +100,20 @@ export function ProductDetail({ product }: { product: Product }) {
                 activeImage === index ? "border-noir-900" : "border-noir-900/10 hover:border-noir-300"
               }`}
             >
-              <ProductImage product={product} className="h-16 w-16 sm:h-20 sm:w-20" iconSize={26} />
+              <ProductImage
+                product={product}
+                index={index}
+                className="h-16 w-16 sm:h-20 sm:w-20"
+                iconSize={26}
+              />
             </button>
           ))}
         </div>
-        <p className="mt-2 text-xs text-noir-400">
-          Fejlesztési helyőrző képek – az éles termékfotók a termékadatokkal együtt tölthetők fel.
-        </p>
+        {!hasImages && (
+          <p className="mt-2 text-xs text-noir-400">
+            Fejlesztési helyőrző képek – az éles termékfotók a termékadatokkal együtt tölthetők fel.
+          </p>
+        )}
       </div>
 
       {/* Info */}

@@ -4,9 +4,14 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import type { Product } from "@/types/product";
 
 /**
- * Development placeholder art. Real deployments put URLs into
- * `product.imageUrls`; until then we render a calm, warm tile with the
- * category's line icon – deterministic per product, no candy gradients.
+ * Product image.
+ *
+ * If the product has a real photo in `imageUrls`, it is rendered (cover-fit).
+ * Otherwise we fall back to a calm, warm placeholder tile with the category's
+ * line icon — deterministic per product, no candy gradients.
+ *
+ * To add a real photo: drop the file in `public/products/` and put its path
+ * (e.g. "/products/lovetoy-21cm.jpg") into the product's `imageUrls` array.
  */
 
 const tones = [
@@ -28,11 +33,30 @@ export function ProductImage({
   product,
   className,
   iconSize = 40,
+  index = 0,
 }: {
   product: Product;
   className?: string;
   iconSize?: number;
+  /** Which image to show from `imageUrls` (for galleries). */
+  index?: number;
 }) {
+  const src = product.imageUrls?.[index] ?? product.imageUrls?.[0];
+
+  if (src) {
+    return (
+      // Plain <img> keeps this dependency-free and works with any host or
+      // local /public path without extra Next image config.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={product.name}
+        loading="lazy"
+        className={cn("h-full w-full bg-champagne-100 object-cover", className)}
+      />
+    );
+  }
+
   const category = categoryMap.get(product.category);
   const tone = tones[hash(product.slug) % tones.length];
 
