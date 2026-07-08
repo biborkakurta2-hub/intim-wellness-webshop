@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { categoryMap } from "@/lib/data/categories";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -7,8 +10,10 @@ import type { Product } from "@/types/product";
  * Product image.
  *
  * If the product has a real photo in `imageUrls`, it is rendered (cover-fit).
- * Otherwise we fall back to a calm, warm placeholder tile with the category's
- * line icon — deterministic per product, no candy gradients.
+ * If there is no photo — or the referenced file fails to load — we fall back
+ * to a calm placeholder tile with the category's line icon. This means a
+ * product can be pre-wired to an image path before the file exists: the
+ * placeholder shows until the file is uploaded, then the photo appears.
  *
  * To add a real photo: drop the file in `public/products/` and put its path
  * (e.g. "/products/lovetoy-21cm.jpg") into the product's `imageUrls` array.
@@ -42,8 +47,9 @@ export function ProductImage({
   index?: number;
 }) {
   const src = product.imageUrls?.[index] ?? product.imageUrls?.[0];
+  const [failed, setFailed] = useState(false);
 
-  if (src) {
+  if (src && !failed) {
     return (
       // Plain <img> keeps this dependency-free and works with any host or
       // local /public path without extra Next image config.
@@ -52,6 +58,7 @@ export function ProductImage({
         src={src}
         alt={product.name}
         loading="lazy"
+        onError={() => setFailed(true)}
         className={cn("h-full w-full bg-champagne-100 object-cover", className)}
       />
     );

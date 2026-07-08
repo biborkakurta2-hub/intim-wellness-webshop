@@ -244,6 +244,9 @@ export const products: Product[] = [
     size: "21 cm teljes hossz · kb. 16 cm behelyezhető · ~4 cm átmérő",
     color: "Natúr", powerType: "none",
     lubricantCompatible: ["water-based"],
+    // Töltsd fel a fotót ezen a néven a public/products/ mappába, és
+    // automatikusan megjelenik (addig a helyőrző látszik).
+    imageUrls: ["/products/lovetoy-real-extreme-21cm.jpg"],
     includedItems: ["Műpénisz", "Diszkrét csomagolás"],
     cleaningInstructions:
       "Használat előtt és után tisztítsd meg langyos vízzel és játéktisztítóval, majd hagyd teljesen megszáradni. A felület tapintását ápolópúder segíthet megőrizni.",
