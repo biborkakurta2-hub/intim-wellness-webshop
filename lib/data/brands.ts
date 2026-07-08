@@ -1,7 +1,12 @@
 import type { Brand } from "@/types/product";
 
-/** Fictional development brands – replace with real brands at import time. */
+/**
+ * Development brands. Most are fictional placeholders; real brands (e.g.
+ * Lovetoy) can be added here as the catalogue is populated with licensed
+ * product data.
+ */
 export const brands: Brand[] = [
+  { slug: "lovetoy", name: "Lovetoy", tagline: "Valósághű élmények, elérhető áron" },
   { slug: "aurelle", name: "Aurelle", tagline: "Skandináv minimalizmus, prémium szilikon" },
   { slug: "noir-atelier", name: "Noir Atelier", tagline: "Elegáns BDSM és fetish kollekciók" },
   { slug: "velvet-muse", name: "Velvet Muse", tagline: "Editorial fehérnemű és harisnya" },

@@ -153,7 +153,7 @@ export const products: Product[] = [
     pairsWellWith: ["terra-aqua-sikosito-100", "duo-connect-paros-vibrator"],
   }),
 
-  // ─────────────────────────── MŰPÉNISZEK (10) ───────────────────────────
+  // ─────────────────────────── MŰPÉNISZEK (11) ───────────────────────────
   p({
     brand: "PureForm", name: "PureForm Natura Dildó 16 cm", slug: "pureform-natura-dildo-16",
     shortDescription: "Valósághű, rugalmas dildó erős tapadókoronggal, kezdőbarát mérettel.",
@@ -229,6 +229,28 @@ export const products: Product[] = [
     beginnerFriendly: true, waterproof: true, size: "16 × 3,6 cm", color: "Dusty rose",
     rating: 4.6, reviewCount: 84, popularityScore: 69, valueScore: 86,
     pairsWellWith: ["terra-aqua-sikosito-100"],
+  }),
+  p({
+    // Valós márka (Lovetoy). Eredeti, saját megfogalmazású leírás; a jogtiszta
+    // termékfotó és a pontos ár később az admin felületen frissíthető.
+    brand: "Lovetoy", name: "Lovetoy Real Extreme Tapadótalpas Herés Dildó 21 cm",
+    slug: "lovetoy-real-extreme-tapadotalpas-heres-dildo-21cm",
+    shortDescription:
+      "Valósághű, herés kialakítású műpénisz erős tapadótalppal – sima felületre rögzíthető, kéz nélküli használathoz.",
+    description:
+      "A Lovetoy Real Extreme sorozat valósághű formájú, herés kialakítású műpénisze. Az erős tapadótalp sima felületre (csempe, tükör) rögzíthető, így kéz nélkül is használható. Bőrszerű, natúr árnyalatú anyaga részletgazdag és kellemes tapintású. Kényelmes használatához bő vízbázisú síkosítót ajánlunk. Diszkrét, semleges csomagolásban szállítjuk.",
+    price: 9990, category: "mupeniszek", audience: "unisex", experienceLevel: "intermediate",
+    material: "Valósághű TPE (bőrszerű anyag)", bodySafe: true, waterproof: true,
+    size: "21 cm teljes hossz · kb. 16 cm behelyezhető · ~4 cm átmérő",
+    color: "Natúr", powerType: "none",
+    lubricantCompatible: ["water-based"],
+    includedItems: ["Műpénisz", "Diszkrét csomagolás"],
+    cleaningInstructions:
+      "Használat előtt és után tisztítsd meg langyos vízzel és játéktisztítóval, majd hagyd teljesen megszáradni. A felület tapintását ápolópúder segíthet megőrizni.",
+    safetyNotes:
+      "TPE alapú, pórusos anyag – higiéniai okokból óvszerrel is használható, és fokozottan ügyelj a tisztításra. Kizárólag vízbázisú síkosítóval használd; a szilikon alapú síkosító károsíthatja az anyagot.",
+    rating: 4.5, reviewCount: 17, popularityScore: 70, valueScore: 84, isNew: true,
+    pairsWellWith: ["terra-aqua-sikosito-150", "lumea-toycare-spray"],
   }),
 
   // ─────────────────────────── SÍKOSÍTÓK (8) ───────────────────────────
